@@ -89,10 +89,10 @@ var c=prompt("Ваш город:",uCity)||"Партизанск";
 uName=n.trim();uNick=h.charAt(0)==="@"?h.trim():"@"+h.trim();uCity=c.trim();
 localStorage.setItem("sv_un",uName);localStorage.setItem("sv_uh",uNick);localStorage.setItem("sv_uc",uCity);upd();
 }
-function getSrv(id){return srvs.filter(function(x){return x.id===id})||srvs}
+function getSrv(id){return srvs.filter(function(x){return x.id===id})[0]||srvs[0]}
 function setSrv(id){
 curSrv=id;document.getElementById("bDm").classList.toggle("act",id==="dm");document.getElementById("bMain").classList.toggle("act",id==="main");
-var s=getSrv(id);if(s.chs.length)curCh=s.chs.id;render();
+var s=getSrv(id);if(s.chs.length)curCh=s.chs[0].id;render();
 }
 function addSrv(){var n=prompt("Название пространства:");if(!n)return;var id="s_"+Date.now();srvs.push({id:id,name:n,chs:[{id:"c_"+Date.now(),n:"общий"}]});save();setSrv(id)}
 function addCh(){var s=getSrv(curSrv),n=prompt(s.id==="dm"?"@никнейм собеседника:":"Название канала:");if(!n)return;var id="c_"+Date.now();s.chs.push({id:id,n:n});curCh=id;save();render();document.body.classList.add("chat")}
