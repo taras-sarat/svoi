@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Свои — Мессенджер и Рабочее пространство</title>
 <style>
-:root{--ac:#0284c7;--gr:linear-gradient(135deg,#0284c7,#1e40af);--bg:radial-gradient(circle at 10% 15%,rgba(2,132,199,.16),transparent 45%),#f1f5f9;--card:rgba(255,255,255,.95);--brd:rgba(148,163,184,.28);--txt:#0f172a;--mut:#475569}
-body.dark{--bg:#0b0f19;--card:rgba(30,41,59,.95);--brd:rgba(255,255,255,.1);--txt:#f8fafc;--mut:#94a3b8}
+:root{--ac:#0284c7;--gr:linear-gradient(135deg,#0284c7,#1e40af);--bg:radial-gradient(circle at 10% 15%,rgba(2,132,199,.16),transparent 45%),#f1f5f9;--card:rgba(255,255,255,.96);--brd:rgba(148,163,184,.28);--txt:#0f172a;--mut:#475569}
+body.dark{--bg:#0b0f19;--card:rgba(30,41,59,.96);--brd:rgba(255,255,255,.1);--txt:#f8fafc;--mut:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:hidden}
 .rail{width:62px;background:var(--card);border-right:1px solid var(--brd);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0;flex-shrink:0}
@@ -20,7 +20,7 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 .btn{padding:6px 11px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:12px;font-weight:600;cursor:pointer}
 .btn.p{background:var(--gr);color:#fff;border:none}
 .list{flex:1;overflow-y:auto;padding:8px}
-.ch{padding:10px 12px;border-radius:11px;cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:3px;display:flex;gap:8px;align-items:center}
+.ch{padding:10px 12px;border-radius:11px;cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:3px}
 .ch.act{background:rgba(2,132,199,.12);color:var(--ac)}
 .dock{padding:10px;border-top:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden}
@@ -47,12 +47,12 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 <h2>Регистрация в «Свои»</h2>
 <p style="font-size:13px;color:var(--mut);margin:6px 0 10px">Защищённый мессенджер и рабочее пространство</p>
 <input class="minp" id="uName" placeholder="Имя и фамилия">
-<input class="minp" id="uNick" placeholder="@никнейм (например: @dima)">
-<input class="minp" id="uCity" placeholder="Город (например: Партизанск)">
-<button class="mbtn" id="regBtn">Войти в «Свои»</button>
+<input class="minp" id="uNick" placeholder="@никнейм (например: @lotos)">
+<input class="minp" id="uCity" placeholder="Город (например: Находка)">
+<button type="button" class="mbtn" onclick="doReg()">Войти в «Свои»</button>
 </div></div>
 
-<div class="mod" id="tMod"><div class="box"><div id="tBody"></div><button class="btn" style="margin-top:12px" onclick="closeMod()">Закрыть</button></div></div>
+<div class="mod" id="tMod"><div class="box"><div id="tBody"></div><button type="button" class="btn" style="margin-top:12px" onclick="closeMod()">Закрыть</button></div></div>
 
 <nav class="rail">
 <div>
@@ -68,23 +68,23 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 </nav>
 
 <aside class="side">
-<div class="top"><span id="srvTitle">Главный центр «Свои»</span><button class="btn p" id="addChBtn">+ Канал</button></div>
+<div class="top"><span id="srvTitle">Главный центр «Свои»</span><button type="button" class="btn p" id="addChBtn">+ Канал</button></div>
 <div class="list" id="chList"></div>
 <div class="dock" onclick="openProfile()">
 <div><div style="font-weight:700;font-size:13.5px" id="dName">Гость</div><div style="font-size:11px;color:var(--ac)" id="dSub">@svoi • 100 ед.</div></div>
-<button class="btn" onclick="event.stopPropagation();alert('Нажмите ⋮ в браузере → Добавить на главный экран')">📲 Скачать</button>
+<button type="button" class="btn" onclick="event.stopPropagation();alert('Нажмите ⋮ в правом верхнем углу браузера → Добавить на главный экран')">📲 Скачать</button>
 </div>
 </aside>
 
 <main class="main">
 <div class="top">
 <div style="display:flex;align-items:center;gap:8px">
-<button class="btn" onclick="document.body.classList.remove('chat')">←</button>
+<button type="button" class="btn" onclick="document.body.classList.remove('chat')">←</button>
 <span id="chTitle"># основной</span>
 </div>
 <div style="display:flex;gap:5px">
-<button class="btn" id="admBtn" style="display:none" onclick="openAdmin()">Админ</button>
-<button class="btn p" onclick="window.open('https://jit.si')">📹 Созвон</button>
+<button type="button" class="btn" id="admBtn" style="display:none" onclick="openAdmin()">Админ</button>
+<button type="button" class="btn p" onclick="window.open('https://jit.si')">📹 Созвон</button>
 </div>
 </div>
 <div class="feed" id="feed"></div>
@@ -106,8 +106,8 @@ saved:[{id:'1',s:'Система «Свои» ☑️',t:'Здесь хранят
 ai:[{id:'2',s:'Свой Ассистент ☑️',t:'Здравствуйте! Напишите задачу — помогу с текстом или расчётом.',tm:'10:00'}],
 gen:[{id:'3',s:'Администрация «Свои» ☑️',t:'Добро пожаловать в «Свои»!',tm:'10:01'}]
 };
-let board=JSON.parse(localStorage.getItem('sv_b'))||[{a:'@alex ☑️',c:'Партизанск',t:'Поездки Партизанск — Владивосток в 07:30'}];
-let uName=localStorage.getItem('sv_un')||'',uNick=localStorage.getItem('sv_uh')||'',uCity=localStorage.getItem('sv_uc')||'Партизанск';
+let board=JSON.parse(localStorage.getItem('sv_b'))||[{a:'@alex ☑️',c:'Находка',t:'Поездки Находка — Владивосток в 07:30'}];
+let uName=localStorage.getItem('sv_un')||'',uNick=localStorage.getItem('sv_uh')||'',uCity=localStorage.getItem('sv_uc')||'Находка';
 let isAdm=localStorage.getItem('sv_adm')==='1',coins=Number(localStorage.getItem('sv_cn')||100);
 let curSrv='main',curCh='gen',taps=0;
 
@@ -116,62 +116,57 @@ function upd(){
 if(uName&&uNick){
 document.getElementById('wMod').classList.remove('open');
 document.getElementById('dName').textContent=uName+(isAdm?' ☑️':'');
-document.getElementById('dSub').textContent=`${uNick} • ${coins} ед.`;
+document.getElementById('dSub').textContent=uNick+' • '+coins+' ед.';
 }
 document.getElementById('admBtn').style.display=isAdm?'inline-block':'none';
 }
 upd();
 
-document.getElementById('regBtn').onclick=()=>{
-let n=document.getElementById('uName').value.trim(),h=document.getElementById('uNick').value.trim();
-if(!n||!h)return alert('Введите имя и @никнейм');
-if(!h.startsWith('@'))h='@'+h;
-uName=n;uNick=h;uCity=document.getElementById('uCity').value.trim()||'Партизанск';
+function doReg(){
+let n=document.getElementById('uName').value.trim();
+let h=document.getElementById('uNick').value.trim();
+if(!n||!h){alert('Введите имя и @никнейм');return;}
+if(h.charAt(0)!=='@')h='@'+h;
+uName=n;uNick=h;uCity=document.getElementById('uCity').value.trim()||'Находка';
 localStorage.setItem('sv_un',uName);localStorage.setItem('sv_uh',uNick);localStorage.setItem('sv_uc',uCity);
 upd();
-};
+}
 
 function setSrv(id){
 curSrv=id;
 document.getElementById('srvDm').classList.toggle('act',id==='dm');
 document.getElementById('srvMain').classList.toggle('act',id==='main');
-let s=srvs.find(x=>x.id===id)||srvs;
+let s=srvs.find(function(x){return x.id===id})||srvs;
 if(s.chs.length)curCh=s.chs.id;
 renderCh();renderMsg();
 }
 function addSrv(){
 let n=prompt('Название пространства:');if(!n)return;
 let id='s_'+Date.now();
-srvs.push({id,name:n,chs:[{id:'c_'+Date.now(),n:'общий'}]});
+srvs.push({id:id,name:n,chs:[{id:'c_'+Date.now(),n:'общий'}]});
 save();setSrv(id);
 }
 function renderCh(){
-let s=srvs.find(x=>x.id===curSrv)||srvs;
+let s=srvs.find(function(x){return x.id===curSrv})||srvs;
 document.getElementById('srvTitle').textContent=s.name;
 document.getElementById('addChBtn').textContent=s.id==='dm'?'+ Чат':'+ Канал';
-document.getElementById('addChBtn').onclick=()=>{
+document.getElementById('addChBtn').onclick=function(){
 let n=prompt(s.id==='dm'?'@никнейм собеседника:':'Название канала:');if(!n)return;
-let id='c_'+Date.now();s.chs.push({id,n});curCh=id;save();renderCh();renderMsg();
+let id='c_'+Date.now();s.chs.push({id:id,n:n});curCh=id;save();renderCh();renderMsg();
 document.body.classList.add('chat');
 };
 let box=document.getElementById('chList');box.innerHTML='';
-s.chs.forEach(c=>{
+s.chs.forEach(function(c){
 let d=document.createElement('div');d.className='ch'+(c.id===curCh?' act':'');
 d.textContent=(s.id==='dm'?'👤 ':'# ')+c.n;
-d.onclick=()=>{curCh=c.id;renderCh();renderMsg();document.body.classList.add('chat')};
+d.onclick=function(){curCh=c.id;renderCh();renderMsg();document.body.classList.add('chat')};
 box.appendChild(d);
 });
 }
 function renderMsg(){
-let s=srvs.find(x=>x.id===curSrv)||srvs;
-let c=s.chs.find(x=>x.id===curCh)||s.chs;
+let s=srvs.find(function(x){return x.id===curSrv})||srvs;
+let c=s.chs.find(function(x){return x.id===curCh})||s.chs;
 if(c)document.getElementById('chTitle').textContent=(s.id==='dm'?'👤 ':'# ')+c.n;
 let f=document.getElementById('feed');f.innerHTML='';
-(msgs[curCh]||[]).forEach(m=>{
+(msgs[curCh]||[]).forEach(function(m){
 let d=document.createElement('div');d.className='msg'+(m.bc?' bc':'');
-d.innerHTML=`<div class="mhead">${m.s} • ${m.tm}</div><div>${m.t}</div>`;
-f.appendChild(d);
-});
-f.scrollTop=f.scrollHeight;
-}
-function send(t,bc=false){
