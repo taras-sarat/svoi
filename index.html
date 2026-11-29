@@ -48,48 +48,48 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 <p style="font-size:13px;color:var(--mut);margin:6px 0 10px">Защищённый мессенджер и рабочее пространство</p>
 <input class="minp" id="uName" placeholder="Имя и фамилия">
 <input class="minp" id="uNick" placeholder="@никнейм (например: @lotos)">
-<input class="minp" id="uCity" placeholder="Город (например: Находка)">
-<button type="button" class="mbtn" onclick="doReg()">Войти в «Свои»</button>
+<input class="minp" id="uCity" placeholder="Город (например: Партизанск)">
+<button type="button" class="mbtn" id="regBtn">Войти в «Свои»</button>
 </div></div>
 
-<div class="mod" id="tMod"><div class="box"><div id="tBody"></div><button type="button" class="btn" style="margin-top:12px" onclick="closeMod()">Закрыть</button></div></div>
+<div class="mod" id="tMod"><div class="box"><div id="tBody"></div><button type="button" class="btn" style="margin-top:12px" id="closeModBtn">Закрыть</button></div></div>
 
 <nav class="rail">
 <div>
-<div class="ico" id="srvDm" onclick="setSrv('dm')">💬</div>
-<div class="ico act" id="srvMain" onclick="tapAdmin();setSrv('main')">С</div>
-<div class="ico" onclick="addSrv()">+</div>
+<div class="ico" id="srvDm">💬</div>
+<div class="ico act" id="srvMain">С</div>
+<div class="ico" id="addSrvBtn">+</div>
 </div>
 <div>
-<div class="ico" onclick="openHub()">💼</div>
-<div class="ico" onclick="openRadar()">🧭</div>
-<div class="ico" onclick="document.body.classList.toggle('dark')">🌓</div>
+<div class="ico" id="hubBtn">💼</div>
+<div class="ico" id="radarBtn">🧭</div>
+<div class="ico" id="themeBtn">🌓</div>
 </div>
 </nav>
 
 <aside class="side">
 <div class="top"><span id="srvTitle">Главный центр «Свои»</span><button type="button" class="btn p" id="addChBtn">+ Канал</button></div>
 <div class="list" id="chList"></div>
-<div class="dock" onclick="openProfile()">
+<div class="dock" id="profileDock">
 <div><div style="font-weight:700;font-size:13.5px" id="dName">Гость</div><div style="font-size:11px;color:var(--ac)" id="dSub">@svoi • 100 ед.</div></div>
-<button type="button" class="btn" onclick="event.stopPropagation();alert('Нажмите ⋮ в правом верхнем углу браузера → Добавить на главный экран')">📲 Скачать</button>
+<button type="button" class="btn" id="dlBtn">📲 Скачать</button>
 </div>
 </aside>
 
 <main class="main">
 <div class="top">
 <div style="display:flex;align-items:center;gap:8px">
-<button type="button" class="btn" onclick="document.body.classList.remove('chat')">←</button>
+<button type="button" class="btn" id="backBtn">←</button>
 <span id="chTitle"># основной</span>
 </div>
 <div style="display:flex;gap:5px">
-<button type="button" class="btn" id="admBtn" style="display:none" onclick="openAdmin()">Админ</button>
-<button type="button" class="btn p" onclick="window.open('https://jit.si')">📹 Созвон</button>
+<button type="button" class="btn" id="admBtn" style="display:none">Админ</button>
+<button type="button" class="btn p" id="callBtn">📹 Созвон</button>
 </div>
 </div>
 <div class="feed" id="feed"></div>
 <form class="form" id="mForm">
-<button type="button" class="btn" onclick="openTools()">➕</button>
+<button type="button" class="btn" id="toolsBtn">➕</button>
 <input class="inp" id="mInp" placeholder="Написать сообщение..." autocomplete="off">
 <button type="submit" class="btn p">➤</button>
 </form>
@@ -106,12 +106,12 @@ saved:[{id:'1',s:'Система «Свои» ☑️',t:'Здесь хранят
 ai:[{id:'2',s:'Свой Ассистент ☑️',t:'Здравствуйте! Напишите задачу — помогу с текстом или расчётом.',tm:'10:00'}],
 gen:[{id:'3',s:'Администрация «Свои» ☑️',t:'Добро пожаловать в «Свои»!',tm:'10:01'}]
 };
-let board=JSON.parse(localStorage.getItem('sv_b'))||[{a:'@alex ☑️',c:'Находка',t:'Поездки Находка — Владивосток в 07:30'}];
-let uName=localStorage.getItem('sv_un')||'',uNick=localStorage.getItem('sv_uh')||'',uCity=localStorage.getItem('sv_uc')||'Находка';
+let board=JSON.parse(localStorage.getItem('sv_b'))||[{a:'@alex ☑️',c:'Партизанск',t:'Поездки Партизанск — Владивосток в 07:30'}];
+let uName=localStorage.getItem('sv_un')||'',uNick=localStorage.getItem('sv_uh')||'',uCity=localStorage.getItem('sv_uc')||'Партизанск';
 let isAdm=localStorage.getItem('sv_adm')==='1',coins=Number(localStorage.getItem('sv_cn')||100);
 let curSrv='main',curCh='gen',taps=0;
 
-function closeMod(){document.getElementById('tMod').classList.remove('open')}
+function closeMod(){document.getElementById('tMod').classList.remove('open');}
 function upd(){
 if(uName&&uNick){
 document.getElementById('wMod').classList.remove('open');
@@ -122,32 +122,43 @@ document.getElementById('admBtn').style.display=isAdm?'inline-block':'none';
 }
 upd();
 
-function doReg(){
+document.getElementById('regBtn').onclick=function(){
 let n=document.getElementById('uName').value.trim();
 let h=document.getElementById('uNick').value.trim();
 if(!n||!h){alert('Введите имя и @никнейм');return;}
 if(h.charAt(0)!=='@')h='@'+h;
-uName=n;uNick=h;uCity=document.getElementById('uCity').value.trim()||'Находка';
-localStorage.setItem('sv_un',uName);localStorage.setItem('sv_uh',uNick);localStorage.setItem('sv_uc',uCity);
+uName=n;uNick=h;uCity=document.getElementById('uCity').value.trim()||'Партизанск';
+localStorage.setItem('sv_un',uName);
+localStorage.setItem('sv_uh',uNick);
+localStorage.setItem('sv_uc',uCity);
 upd();
-}
+};
+
+document.getElementById('closeModBtn').onclick=closeMod;
+document.getElementById('srvDm').onclick=function(){setSrv('dm');};
+document.getElementById('srvMain').onclick=function(){taps++;if(taps>=5){taps=0;openAdmin();}setSrv('main');};
+document.getElementById('addSrvBtn').onclick=function(){
+let n=prompt('Название пространства:');if(!n)return;
+let id='s_'+Date.now();
+srvs.push({id:id,name:n,chs:[{id:'c_'+Date.now(),n:'общий'}]});
+save();setSrv(id);
+};
+document.getElementById('themeBtn').onclick=function(){document.body.classList.toggle('dark');};
+document.getElementById('backBtn').onclick=function(){document.body.classList.remove('chat');};
+document.getElementById('callBtn').onclick=function(){window.open('https://jit.si');};
+document.getElementById('dlBtn').onclick=function(e){e.stopPropagation();alert('Нажмите ⋮ в правом верхнем углу браузера → Добавить на главный экран');};
 
 function setSrv(id){
 curSrv=id;
 document.getElementById('srvDm').classList.toggle('act',id==='dm');
 document.getElementById('srvMain').classList.toggle('act',id==='main');
-let s=srvs.find(function(x){return x.id===id})||srvs;
-if(s.chs.length)curCh=s.chs.id;
+let s=srvs.find(function(x){return x.id===id;})||srvs[0];
+if(s&&s.chs&&s.chs.length)curCh=s.chs[0].id;
 renderCh();renderMsg();
 }
-function addSrv(){
-let n=prompt('Название пространства:');if(!n)return;
-let id='s_'+Date.now();
-srvs.push({id:id,name:n,chs:[{id:'c_'+Date.now(),n:'общий'}]});
-save();setSrv(id);
-}
+
 function renderCh(){
-let s=srvs.find(function(x){return x.id===curSrv})||srvs;
+let s=srvs.find(function(x){return x.id===curSrv;})||srvs[0];
 document.getElementById('srvTitle').textContent=s.name;
 document.getElementById('addChBtn').textContent=s.id==='dm'?'+ Чат':'+ Канал';
 document.getElementById('addChBtn').onclick=function(){
@@ -159,14 +170,3 @@ let box=document.getElementById('chList');box.innerHTML='';
 s.chs.forEach(function(c){
 let d=document.createElement('div');d.className='ch'+(c.id===curCh?' act':'');
 d.textContent=(s.id==='dm'?'👤 ':'# ')+c.n;
-d.onclick=function(){curCh=c.id;renderCh();renderMsg();document.body.classList.add('chat')};
-box.appendChild(d);
-});
-}
-function renderMsg(){
-let s=srvs.find(function(x){return x.id===curSrv})||srvs;
-let c=s.chs.find(function(x){return x.id===curCh})||s.chs;
-if(c)document.getElementById('chTitle').textContent=(s.id==='dm'?'👤 ':'# ')+c.n;
-let f=document.getElementById('feed');f.innerHTML='';
-(msgs[curCh]||[]).forEach(function(m){
-let d=document.createElement('div');d.className='msg'+(m.bc?' bc':'');
