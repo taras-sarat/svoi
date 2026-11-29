@@ -7,6 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Свои — Мессенджер и Рабочее пространство</title>
+<script>
+window.onerror = function(msg, url, line) {
+    alert("Ошибка кода на строке " + line + ": " + msg);
+};
+</script>
 <style>
 :root{--ac:#0284c7;--gr:linear-gradient(135deg,#0284c7,#1e40af);--bg:#f1f5f9;--card:#ffffff;--brd:#cbd5e1;--txt:#0f172a;--mut:#475569}
 body.dark{--bg:#0b0f19;--card:#1e293b;--brd:#334155;--txt:#f8fafc;--mut:#94a3b8}
@@ -31,7 +36,7 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 .msg.bc .mhead{color:#fef3c7}
 .form{padding:10px;background:var(--card);border-top:1px solid var(--brd);display:flex;gap:6px}
 .inp{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--brd);background:transparent;color:var(--txt);font-size:15px;outline:none;min-width:0}
-.mod{position:fixed;inset:0;background:rgba(9,13,22,.78);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+.mod{position:fixed;inset:0;background:rgba(9,13,22,.82);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
 .mod.open{display:flex}
 .box{background:var(--card);border:1px solid var(--brd);padding:22px;border-radius:20px;width:100%;max-width:400px;text-align:center;max-height:85vh;overflow-y:auto}
 .minp{width:100%;padding:12px;border-radius:11px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-size:15px;margin:6px 0;outline:none}
@@ -49,7 +54,7 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 <input class="minp" id="uName" placeholder="Имя и фамилия">
 <input class="minp" id="uNick" placeholder="@никнейм (например: @lotos)">
 <input class="minp" id="uCity" placeholder="Город (например: Партизанск)">
-<button type="button" class="mbtn" onclick="startApp()">Войти в «Свои»</button>
+<button type="button" class="mbtn" onclick="enterSvoi()">Войти в «Свои»</button>
 </div></div>
 
 <div class="mod" id="tMod"><div class="box"><div id="tBody"></div><button type="button" class="btn" style="margin-top:12px" onclick="closeMod()">Закрыть</button></div></div>
@@ -96,102 +101,99 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 </main>
 
 <script>
-var CFG={PASS:"LOTOS105",FB:""};
+var CFG = {PASS: "LOTOS105", FB: ""};
+var uName = "", uNick = "", uCity = "Партизанск", isAdm = false, coins = 100;
+var curSrv = "main", curCh = "gen", taps = 0;
 
-var srvs=new Array(
-{id:'dm',name:'Личные и ИИ',chs:new Array({id:'saved',n:'Облако заметок'},{id:'ai',n:'Свой Ассистент (ИИ)'})},
-{id:'main',name:'Главный центр «Свои»',chs:new Array({id:'gen',n:'основной'},{id:'trv',n:'попутчики-приморье'},{id:'wrk',n:'услуги-и-мастера'})}
+var srvs = new Array(
+    {id: "dm", name: "Личные и ИИ", chs: new Array({id: "saved", n: "Облако заметок"}, {id: "ai", n: "Свой Ассистент (ИИ)"})},
+    {id: "main", name: "Главный центр «Свои»", chs: new Array({id: "gen", n: "основной"}, {id: "trv", n: "попутчики-приморье"}, {id: "wrk", n: "услуги-и-мастера"})}
 );
-try{var savedS=JSON.parse(localStorage.getItem('sv_s'));if(savedS&&savedS.length)srvs=savedS;}catch(e){}
 
-var msgs={
-saved:new Array({id:'1',s:'Система «Свои» ☑️',t:'Здесь хранятся ваши личные заметки и файлы.',tm:'10:00'}),
-ai:new Array({id:'2',s:'Свой Ассистент ☑️',t:'Здравствуйте! Напишите задачу — помогу с текстом или расчётом.',tm:'10:00'}),
-gen:new Array({id:'3',s:'Администрация «Свои» ☑️',t:'Добро пожаловать в «Свои»!',tm:'10:01'})
+var msgs = {
+    saved: new Array({id: "1", s: "Система «Свои» ☑️", t: "Здесь хранятся ваши личные заметки и файлы.", tm: "10:00"}),
+    ai: new Array({id: "2", s: "Свой Ассистент ☑️", t: "Здравствуйте! Напишите задачу — помогу с текстом или расчётом.", tm: "10:00"}),
+    gen: new Array({id: "3", s: "Администрация «Свои» ☑️", t: "Добро пожаловать в «Свои»!", tm: "10:01"})
 };
-try{var savedM=JSON.parse(localStorage.getItem('sv_m'));if(savedM)msgs=savedM;}catch(e){}
 
-var board=new Array({a:'@alex ☑️',c:'Партизанск',t:'Поездки Партизанск — Владивосток в 07:30'});
-try{var savedB=JSON.parse(localStorage.getItem('sv_b'));if(savedB&&savedB.length)board=savedB;}catch(e){}
+var board = new Array({a: "@alex ☑️", c: "Партизанск", t: "Поездки Партизанск — Владивосток в 07:30"});
 
-var uName='',uNick='',uCity='Партизанск',isAdm=false,coins=100;
-try{
-uName=localStorage.getItem('sv_un')||'';
-uNick=localStorage.getItem('sv_uh')||'';
-uCity=localStorage.getItem('sv_uc')||'Партизанск';
-isAdm=localStorage.getItem('sv_adm')==='1';
-coins=Number(localStorage.getItem('sv_cn')||100);
-}catch(e){}
+try {
+    uName = localStorage.getItem("sv_un") || "";
+    uNick = localStorage.getItem("sv_uh") || "";
+    uCity = localStorage.getItem("sv_uc") || "Партизанск";
+    isAdm = localStorage.getItem("sv_adm") === "1";
+    coins = Number(localStorage.getItem("sv_cn") || 100);
+    var s1 = JSON.parse(localStorage.getItem("sv_s"));
+    if (s1 && s1.length) srvs = s1;
+    var m1 = JSON.parse(localStorage.getItem("sv_m"));
+    if (m1) msgs = m1;
+} catch (e) {}
 
-var curSrv='main',curCh='gen',taps=0;
-
-function closeMod(){document.getElementById('tMod').classList.remove('open');}
-
-function upd(){
-if(uName&&uNick){
-var wm=document.getElementById('wMod');
-wm.classList.remove('open');
-wm.style.display='none';
-document.getElementById('dName').textContent=uName+(isAdm?' ☑️':'');
-document.getElementById('dSub').textContent=uNick+' • '+coins+' ед.';
-}
-document.getElementById('admBtn').style.display=isAdm?'inline-block':'none';
+function closeMod() {
+    document.getElementById("tMod").classList.remove("open");
 }
 
-function startApp(){
-var n=document.getElementById('uName').value.trim();
-var h=document.getElementById('uNick').value.trim();
-if(!n||!h){alert('Введите имя и @никнейм');return;}
-if(h.indexOf('@')!==0)h='@'+h;
-uName=n;
-uNick=h;
-uCity=document.getElementById('uCity').value.trim()||'Партизанск';
-try{
-localStorage.setItem('sv_un',uName);
-localStorage.setItem('sv_uh',uNick);
-localStorage.setItem('sv_uc',uCity);
-}catch(e){}
-upd();
+function upd() {
+    if (uName && uNick) {
+        var wm = document.getElementById("wMod");
+        wm.classList.remove("open");
+        wm.style.display = "none";
+        document.getElementById("dName").textContent = uName + (isAdm ? " ☑️" : "");
+        document.getElementById("dSub").textContent = uNick + " • " + coins + " ед.";
+    }
+    document.getElementById("admBtn").style.display = isAdm ? "inline-block" : "none";
 }
 
-function getSrv(id){
-var found=null;
-srvs.forEach(function(x){if(x.id===id)found=x;});
-if(!found)srvs.forEach(function(x){if(!found)found=x;});
-return found;
+function enterSvoi() {
+    var n = document.getElementById("uName").value.trim();
+    var h = document.getElementById("uNick").value.trim();
+    if (!n || !h) {
+        alert("Заполните Имя и @никнейм!");
+        return;
+    }
+    if (h.indexOf("@") !== 0) h = "@" + h;
+    uName = n;
+    uNick = h;
+    uCity = document.getElementById("uCity").value.trim() || "Партизанск";
+    try {
+        localStorage.setItem("sv_un", uName);
+        localStorage.setItem("sv_uh", uNick);
+        localStorage.setItem("sv_uc", uCity);
+    } catch (e) {}
+    upd();
 }
 
-function setSrv(id){
-curSrv=id;
-document.getElementById('srvDm').classList.toggle('act',id==='dm');
-document.getElementById('srvMain').classList.toggle('act',id==='main');
-var s=getSrv(id);
-if(s&&s.chs){
-var firstId=null;
-s.chs.forEach(function(c){if(!firstId)firstId=c.id;});
-if(firstId)curCh=firstId;
-}
-renderCh();
-renderMsg();
+function getSrv(id) {
+    var found = null;
+    srvs.forEach(function(x) { if (x.id === id) found = x; });
+    if (!found) srvs.forEach(function(x) { if (!found) found = x; });
+    return found;
 }
 
-function addSrv(){
-var n=prompt('Название пространства:');if(!n)return;
-var id='s_'+Date.now();
-srvs.push({id:id,name:n,chs:new Array({id:'c_'+Date.now(),n:'общий'})});
-save();setSrv(id);
+function setSrv(id) {
+    curSrv = id;
+    document.getElementById("srvDm").classList.toggle("act", id === "dm");
+    document.getElementById("srvMain").classList.toggle("act", id === "main");
+    var s = getSrv(id);
+    if (s && s.chs) {
+        var firstId = null;
+        s.chs.forEach(function(c) { if (!firstId) firstId = c.id; });
+        if (firstId) curCh = firstId;
+    }
+    renderCh();
+    renderMsg();
 }
 
-function renderCh(){
-var s=getSrv(curSrv);
-document.getElementById('srvTitle').textContent=s.name;
-document.getElementById('addChBtn').textContent=s.id==='dm'?'+ Чат':'+ Канал';
-document.getElementById('addChBtn').onclick=function(){
-var n=prompt(s.id==='dm'?'@никнейм собеседника:':'Название канала:');if(!n)return;
-var id='c_'+Date.now();s.chs.push({id:id,n:n});curCh=id;save();renderCh();renderMsg();
-document.body.classList.add('chat');
-};
-var box=document.getElementById('chList');box.innerHTML='';
-s.chs.forEach(function(c){
-var d=document.createElement('div');d.className='ch'+(c.id===curCh?' act':'');
-d.textContent=(s.id==='dm'?'👤 ':'# ')+c.n;
+function addSrv() {
+    var n = prompt("Название пространства:");
+    if (!n) return;
+    var id = "s_" + Date.now();
+    srvs.push({id: id, name: n, chs: new Array({id: "c_" + Date.now(), n: "общий"})});
+    save();
+    setSrv(id);
+}
+
+function renderCh() {
+    var s = getSrv(curSrv);
+    document.getElementById("srvTitle").textContent = s.name;
