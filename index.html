@@ -4,30 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0f172a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Свои — Мессенджер и Рабочее пространство</title>
-<script>
-window.onerror = function(msg, url, line) {
-    alert("Ошибка кода на строке " + line + ": " + msg);
-};
-</script>
 <style>
-:root{--ac:#0284c7;--gr:linear-gradient(135deg,#0284c7,#1e40af);--bg:#f1f5f9;--card:#ffffff;--brd:#cbd5e1;--txt:#0f172a;--mut:#475569}
+:root{--ac:#0284c7;--gr:linear-gradient(135deg,#0284c7,#1e40af);--bg:#f1f5f9;--card:#fff;--brd:#cbd5e1;--txt:#0f172a;--mut:#475569}
 body.dark{--bg:#0b0f19;--card:#1e293b;--brd:#334155;--txt:#f8fafc;--mut:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:hidden}
-.rail{width:62px;background:var(--card);border-right:1px solid var(--brd);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0;flex-shrink:0}
+.rail{width:60px;background:var(--card);border-right:1px solid var(--brd);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0;flex-shrink:0}
 .ico{width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--brd);color:var(--txt);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:8px}
 .ico.act{background:var(--gr);color:#fff;border:none}
-.side{width:300px;background:var(--card);border-right:1px solid var(--brd);display:flex;flex-direction:column;flex-shrink:0}
-.top{padding:14px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;font-weight:800}
-.btn{padding:6px 11px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:12px;font-weight:600;cursor:pointer}
+.side{width:290px;background:var(--card);border-right:1px solid var(--brd);display:flex;flex-direction:column;flex-shrink:0}
+.top{padding:13px;border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.btn{padding:6px 10px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:12px;font-weight:600;cursor:pointer}
 .btn.p{background:var(--gr);color:#fff;border:none}
 .list{flex:1;overflow-y:auto;padding:8px}
 .ch{padding:11px 12px;border-radius:11px;cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
 .ch.act{background:rgba(2,132,199,.12);color:var(--ac)}
-.dock{padding:10px;border-top:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.dock{padding:10px;border-top:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center}
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden}
 .feed{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .msg{background:var(--card);border:1px solid var(--brd);padding:10px 12px;border-radius:14px;max-width:88%}
@@ -36,164 +29,105 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 .msg.bc .mhead{color:#fef3c7}
 .form{padding:10px;background:var(--card);border-top:1px solid var(--brd);display:flex;gap:6px}
 .inp{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--brd);background:transparent;color:var(--txt);font-size:15px;outline:none;min-width:0}
-.mod{position:fixed;inset:0;background:rgba(9,13,22,.82);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
-.mod.open{display:flex}
-.box{background:var(--card);border:1px solid var(--brd);padding:22px;border-radius:20px;width:100%;max-width:400px;text-align:center;max-height:85vh;overflow-y:auto}
-.minp{width:100%;padding:12px;border-radius:11px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-size:15px;margin:6px 0;outline:none}
-.mbtn{width:100%;padding:13px;border-radius:11px;border:none;background:var(--gr);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.tile{border:1px solid var(--brd);border-radius:12px;padding:10px;font-size:12px;cursor:pointer}
 @media(max-width:800px){.side{flex:1;width:auto}.main{display:none;width:100%}body.chat .rail,body.chat .side{display:none}body.chat .main{display:flex}}
 </style>
 </head>
 <body>
-<div class="mod open" id="wMod"><div class="box">
-<div class="ico act" style="margin:0 auto 10px;width:52px;height:52px;font-size:22px">С</div>
-<h2>Регистрация в «Свои»</h2>
-<p style="font-size:13px;color:var(--mut);margin:6px 0 10px">Защищённый мессенджер и рабочее пространство</p>
-<input class="minp" id="uName" placeholder="Имя и фамилия">
-<input class="minp" id="uNick" placeholder="@никнейм (например: @lotos)">
-<input class="minp" id="uCity" placeholder="Город (например: Партизанск)">
-<button type="button" class="mbtn" onclick="enterSvoi()">Войти в «Свои»</button>
-</div></div>
-
-<div class="mod" id="tMod"><div class="box"><div id="tBody"></div><button type="button" class="btn" style="margin-top:12px" onclick="closeMod()">Закрыть</button></div></div>
-
 <nav class="rail">
 <div>
-<div class="ico" id="srvDm" onclick="setSrv('dm')">💬</div>
-<div class="ico act" id="srvMain" onclick="tapAdmin();setSrv('main')">С</div>
+<div class="ico" id="bDm" onclick="setSrv('dm')">💬</div>
+<div class="ico act" id="bMain" onclick="tapAdm();setSrv('main')">С</div>
 <div class="ico" onclick="addSrv()">+</div>
 </div>
 <div>
-<div class="ico" onclick="openHub()">💼</div>
+<div class="ico" onclick="alert('💼 Финансы и Партнёрки:\n• Т-Банк Black\n• Альфа-Карта\n• СберКарта\n• Яндекс Еда и Go\n• Ozon и Авиасейлс')">💼</div>
 <div class="ico" onclick="openRadar()">🧭</div>
 <div class="ico" onclick="document.body.classList.toggle('dark')">🌓</div>
 </div>
 </nav>
 
 <aside class="side">
-<div class="top"><span id="srvTitle">Главный центр «Свои»</span><button type="button" class="btn p" id="addChBtn">+ Канал</button></div>
-<div class="list" id="chList"></div>
-<div class="dock" onclick="openProfile()">
-<div><div style="font-weight:700;font-size:13.5px" id="dName">Гость</div><div style="font-size:11px;color:var(--ac)" id="dSub">@svoi • 100 ед.</div></div>
-<button type="button" class="btn" onclick="event.stopPropagation();alert('Нажмите ⋮ в правом верхнем углу браузера → Добавить на главный экран')">📲 Скачать</button>
+<div class="top"><span id="sTitle">Главный центр «Свои»</span><button type="button" class="btn p" onclick="addCh()">+ Канал</button></div>
+<div class="list" id="cList"></div>
+<div class="dock">
+<div onclick="editUser()" style="cursor:pointer"><div style="font-weight:700;font-size:13.5px" id="uLbl">Лотос (@lotos)</div><div style="font-size:11px;color:var(--ac)" id="cLbl">Партизанск • 100 ед.</div></div>
+<button type="button" class="btn" onclick="alert('Нажмите ⋮ в правом верхнем углу браузера → Добавить на главный экран')">📲 Скачать</button>
 </div>
 </aside>
 
 <main class="main">
 <div class="top">
-<div style="display:flex;align-items:center;gap:8px">
-<button type="button" class="btn" onclick="document.body.classList.remove('chat')">←</button>
-<span id="chTitle"># основной</span>
-</div>
+<div style="display:flex;align-items:center;gap:8px"><button type="button" class="btn" onclick="document.body.classList.remove('chat')">←</button><span id="cTitle"># основной</span></div>
 <div style="display:flex;gap:5px">
-<button type="button" class="btn" id="admBtn" style="display:none" onclick="openAdmin()">Админ</button>
+<button type="button" class="btn" id="admB" style="display:none" onclick="openAdm()">Админ</button>
 <button type="button" class="btn p" onclick="window.open('https://jit.si')">📹 Созвон</button>
 </div>
 </div>
 <div class="feed" id="feed"></div>
-<form class="form" id="mForm">
-<button type="button" class="btn" onclick="openTools()">➕</button>
+<form class="form" onsubmit="sendMsg(event)">
+<button type="button" class="btn" onclick="openTool()">➕</button>
 <input class="inp" id="mInp" placeholder="Написать сообщение..." autocomplete="off">
 <button type="submit" class="btn p">➤</button>
 </form>
 </main>
 
 <script>
-var CFG = {PASS: "LOTOS105", FB: ""};
-var uName = "", uNick = "", uCity = "Партизанск", isAdm = false, coins = 100;
-var curSrv = "main", curCh = "gen", taps = 0;
+var PASS="LOTOS105",uName=localStorage.getItem("sv_un")||"Лотос",uNick=localStorage.getItem("sv_uh")||"@lotos",uCity=localStorage.getItem("sv_uc")||"Партизанск",isAdm=localStorage.getItem("sv_adm")==="1",coins=Number(localStorage.getItem("sv_cn")||100);
+var srvs=JSON.parse(localStorage.getItem("sv_s")||'[{"id":"dm","name":"Личные и ИИ","chs":[{"id":"saved","n":"Облако заметок"},{"id":"ai","n":"Свой Ассистент (ИИ)"}]},{"id":"main","name":"Главный центр «Свои»","chs":[{"id":"gen","n":"основной"},{"id":"trv","n":"попутчики-приморье"},{"id":"wrk","n":"услуги-и-мастера"}]}]');
+var msgs=JSON.parse(localStorage.getItem("sv_m")||'{"saved":[{"s":"Система «Свои» ☑️","t":"Здесь хранятся ваши личные заметки и файлы.","tm":"10:00"}],"ai":[{"s":"Свой Ассистент ☑️","t":"Здравствуйте! Напишите задачу — помогу с текстом или расчётом.","tm":"10:00"}],"gen":[{"s":"Администрация «Свои» ☑️","t":"Добро пожаловать в «Свои»!","tm":"10:01"}]}');
+var curSrv="main",curCh="gen",taps=0;
 
-var srvs = new Array(
-    {id: "dm", name: "Личные и ИИ", chs: new Array({id: "saved", n: "Облако заметок"}, {id: "ai", n: "Свой Ассистент (ИИ)"})},
-    {id: "main", name: "Главный центр «Свои»", chs: new Array({id: "gen", n: "основной"}, {id: "trv", n: "попутчики-приморье"}, {id: "wrk", n: "услуги-и-мастера"})}
-);
-
-var msgs = {
-    saved: new Array({id: "1", s: "Система «Свои» ☑️", t: "Здесь хранятся ваши личные заметки и файлы.", tm: "10:00"}),
-    ai: new Array({id: "2", s: "Свой Ассистент ☑️", t: "Здравствуйте! Напишите задачу — помогу с текстом или расчётом.", tm: "10:00"}),
-    gen: new Array({id: "3", s: "Администрация «Свои» ☑️", t: "Добро пожаловать в «Свои»!", tm: "10:01"})
-};
-
-var board = new Array({a: "@alex ☑️", c: "Партизанск", t: "Поездки Партизанск — Владивосток в 07:30"});
-
-try {
-    uName = localStorage.getItem("sv_un") || "";
-    uNick = localStorage.getItem("sv_uh") || "";
-    uCity = localStorage.getItem("sv_uc") || "Партизанск";
-    isAdm = localStorage.getItem("sv_adm") === "1";
-    coins = Number(localStorage.getItem("sv_cn") || 100);
-    var s1 = JSON.parse(localStorage.getItem("sv_s"));
-    if (s1 && s1.length) srvs = s1;
-    var m1 = JSON.parse(localStorage.getItem("sv_m"));
-    if (m1) msgs = m1;
-} catch (e) {}
-
-function closeMod() {
-    document.getElementById("tMod").classList.remove("open");
+function upd(){
+document.getElementById("uLbl").textContent=uName+" ("+uNick+")"+(isAdm?" ☑️":"");
+document.getElementById("cLbl").textContent=uCity+" • "+coins+" ед. (изменить)";
+document.getElementById("admB").style.display=isAdm?"inline-block":"none";
 }
-
-function upd() {
-    if (uName && uNick) {
-        var wm = document.getElementById("wMod");
-        wm.classList.remove("open");
-        wm.style.display = "none";
-        document.getElementById("dName").textContent = uName + (isAdm ? " ☑️" : "");
-        document.getElementById("dSub").textContent = uNick + " • " + coins + " ед.";
-    }
-    document.getElementById("admBtn").style.display = isAdm ? "inline-block" : "none";
+function editUser(){
+var n=prompt("Ваше имя:",uName);if(!n)return;
+var h=prompt("Ваш @никнейм:",uNick);if(!h)return;
+var c=prompt("Ваш город:",uCity)||"Партизанск";
+uName=n.trim();uNick=h.charAt(0)==="@"?h.trim():"@"+h.trim();uCity=c.trim();
+localStorage.setItem("sv_un",uName);localStorage.setItem("sv_uh",uNick);localStorage.setItem("sv_uc",uCity);upd();
 }
-
-function enterSvoi() {
-    var n = document.getElementById("uName").value.trim();
-    var h = document.getElementById("uNick").value.trim();
-    if (!n || !h) {
-        alert("Заполните Имя и @никнейм!");
-        return;
-    }
-    if (h.indexOf("@") !== 0) h = "@" + h;
-    uName = n;
-    uNick = h;
-    uCity = document.getElementById("uCity").value.trim() || "Партизанск";
-    try {
-        localStorage.setItem("sv_un", uName);
-        localStorage.setItem("sv_uh", uNick);
-        localStorage.setItem("sv_uc", uCity);
-    } catch (e) {}
-    upd();
+function getSrv(id){return srvs.filter(function(x){return x.id===id})||srvs}
+function setSrv(id){
+curSrv=id;document.getElementById("bDm").classList.toggle("act",id==="dm");document.getElementById("bMain").classList.toggle("act",id==="main");
+var s=getSrv(id);if(s.chs.length)curCh=s.chs.id;render();
 }
-
-function getSrv(id) {
-    var found = null;
-    srvs.forEach(function(x) { if (x.id === id) found = x; });
-    if (!found) srvs.forEach(function(x) { if (!found) found = x; });
-    return found;
+function addSrv(){var n=prompt("Название пространства:");if(!n)return;var id="s_"+Date.now();srvs.push({id:id,name:n,chs:[{id:"c_"+Date.now(),n:"общий"}]});save();setSrv(id)}
+function addCh(){var s=getSrv(curSrv),n=prompt(s.id==="dm"?"@никнейм собеседника:":"Название канала:");if(!n)return;var id="c_"+Date.now();s.chs.push({id:id,n:n});curCh=id;save();render();document.body.classList.add("chat")}
+function render(){
+var s=getSrv(curSrv);document.getElementById("sTitle").textContent=s.name;
+var box=document.getElementById("cList");box.innerHTML="";
+s.chs.forEach(function(c){
+var d=document.createElement("div");d.className="ch"+(c.id===curCh?" act":"");d.textContent=(s.id==="dm"?"👤 ":"# ")+c.n;
+d.onclick=function(){curCh=c.id;render();document.body.classList.add("chat")};box.appendChild(d);
+if(c.id===curCh)document.getElementById("cTitle").textContent=(s.id==="dm"?"👤 ":"# ")+c.n;
+});
+var f=document.getElementById("feed");f.innerHTML="";
+(msgs[curCh]||[]).forEach(function(m){
+var d=document.createElement("div");d.className="msg"+(m.bc?" bc":"");
+d.innerHTML="<div class='mhead'>"+m.s+" • "+m.tm+"</div><div>"+m.t+"</div>";f.appendChild(d);
+});
+f.scrollTop=f.scrollHeight;
 }
-
-function setSrv(id) {
-    curSrv = id;
-    document.getElementById("srvDm").classList.toggle("act", id === "dm");
-    document.getElementById("srvMain").classList.toggle("act", id === "main");
-    var s = getSrv(id);
-    if (s && s.chs) {
-        var firstId = null;
-        s.chs.forEach(function(c) { if (!firstId) firstId = c.id; });
-        if (firstId) curCh = firstId;
-    }
-    renderCh();
-    renderMsg();
+function post(t,bc){
+var tm=new Date().toTimeString().slice(0,5);
+msgs[curCh]=msgs[curCh]||[];msgs[curCh].push({s:uName+" ("+uNick+")"+(isAdm?" ☑️":""),t:t,tm:tm,bc:!!bc});
+if(curCh==="ai")msgs.ai.push({s:"Свой Ассистент ☑️",t:"Принято, "+uName+"! Готов помочь.",tm:tm});
+save();render();
 }
-
-function addSrv() {
-    var n = prompt("Название пространства:");
-    if (!n) return;
-    var id = "s_" + Date.now();
-    srvs.push({id: id, name: n, chs: new Array({id: "c_" + Date.now(), n: "общий"})});
-    save();
-    setSrv(id);
+function sendMsg(e){e.preventDefault();var i=document.getElementById("mInp"),t=i.value.trim();if(!t)return;i.value="";post(t,false)}
+function tapAdm(){taps++;if(taps>=5){taps=0;openAdm()}}
+function openAdm(){
+if(!isAdm){if(prompt("Пароль руководителя:")===PASS){isAdm=true;localStorage.setItem("sv_adm","1");upd();alert("Режим руководителя включён!")}return}
+var t=prompt("Объявление от имени Администрации (или оставьте пустым для +5000 ед.):");
+if(t)post("📢 "+t,true);else{coins+=5000;localStorage.setItem("sv_cn",coins);upd()}
 }
-
-function renderCh() {
-    var s = getSrv(curSrv);
-    document.getElementById("srvTitle").textContent = s.name;
+function openRadar(){var t=prompt("🧭 Свои Рядом ("+uCity+"):\n• @alex ☑️: Поездки в 07:30\n\nНапишите своё объявление в чат:");if(t)post("🧭 ["+uCity+"] "+t,false)}
+function openTool(){var q=prompt("⚡ Введите задачу, чек или вопрос для голосования:");if(q)post("📋 "+q,false)}
+function save(){localStorage.setItem("sv_s",JSON.stringify(srvs));localStorage.setItem("sv_m",JSON.stringify(msgs))}
+upd();render();
+</script>
+</body>
+</html>
