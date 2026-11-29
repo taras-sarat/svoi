@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" style="background:#05070c">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -40,9 +40,8 @@ body.light{
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{background:#05070c;color:#f8fafc;height:100%}
-body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:hidden;padding:10px;gap:10px;transition:background .3s}
+body{display:flex;height:100vh;height:100dvh;background:var(--bg);color:var(--txt);overflow:hidden;padding:10px;gap:10px;transition:background .3s}
 svg.svg-i{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-svg.svg-sm{width:16px;height:16px}
 .pane{background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--brd);border-radius:26px;box-shadow:var(--sh)}
 .rail{width:68px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0;flex-shrink:0}
 .ico{width:44px;height:44px;border-radius:15px;background:var(--card);border:1px solid var(--brd-soft);color:var(--txt);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:8px;position:relative;transition:.15s}
@@ -58,8 +57,6 @@ svg.svg-sm{width:16px;height:16px}
 .btn{padding:7px 11px;border-radius:12px;border:1px solid var(--brd-soft);background:var(--card);color:var(--txt);font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
 .btn:active{transform:scale(.96)}
 .btn.sq{width:38px;height:38px;padding:0;border-radius:13px}
-.btn.p{background:var(--gr);color:#fff;border:none}
-.btn.gis{background:var(--gis);color:#fff;border:none}
 .btn.live{background:var(--live);color:#fff;border:none}
 .btn.gold{background:var(--gold);color:#090d16;font-weight:800;border:none;box-shadow:0 4px 16px rgba(245,158,11,.35)}
 .list{flex:1;overflow-y:auto;padding:10px}
@@ -86,14 +83,12 @@ svg.svg-sm{width:16px;height:16px}
 .msg-row.own{flex-direction:row-reverse}
 .msg{background:var(--card);border:1px solid var(--brd-soft);padding:11px 14px;border-radius:18px;border-top-left-radius:4px;max-width:78%;line-height:1.45;font-size:14.5px;white-space:pre-line;word-break:break-word}
 .msg-row.own .msg{border-top-left-radius:18px;border-top-right-radius:4px;border-color:rgba(251,191,36,.35)}
-.msg.bc{background:var(--gold);color:#090d16;font-weight:700;border:none}
 .chk-item{padding:7px 10px;border-radius:10px;background:var(--inp-bg);margin-top:5px;cursor:pointer;font-size:13.5px;display:flex;align-items:center;gap:8px;font-weight:600;border:1px solid var(--brd-soft)}
 .chk-item.done{text-decoration:line-through;opacity:.55}
 .geo-card{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:8px 12px;border-radius:11px;background:rgba(16,185,129,.16);color:#4ade80;font-weight:700;font-size:13px;text-decoration:none;border:1px solid rgba(16,185,129,.35)}
 .pay-card{margin-top:7px;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(217,119,6,.12));border:1px solid rgba(251,191,36,.48);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .live-card{margin-top:7px;padding:11px 13px;border-radius:14px;background:linear-gradient(135deg,rgba(244,63,94,.22),rgba(225,29,72,.12));border:1px solid rgba(244,63,94,.45);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mhead{font-size:12px;font-weight:800;color:var(--au);margin-bottom:4px;display:flex;align-items:center;gap:6px}
-.msg.bc .mhead{color:#451a03}
 .mtime{font-weight:500;font-size:11px;opacity:.65}
 .form{padding:10px;background:var(--card);border-top:1px solid var(--brd);display:flex;gap:6px;align-items:center}
 .inp{flex:1;padding:10px 14px;border-radius:14px;border:1px solid var(--brd-soft);background:var(--inp-bg);color:var(--txt);font-size:15px;outline:none;min-width:0}
@@ -114,11 +109,11 @@ svg.svg-sm{width:16px;height:16px}
   .rail{width:100%;height:56px;flex-direction:row;padding:0 14px;border-bottom:1px solid var(--brd);order:1}
   .rail > div{display:flex;gap:8px;align-items:center}
   .ico{margin-bottom:0;width:38px;height:38px}
-  .side{width:100%;max-height:135px;border-bottom:1px solid var(--brd);order:2}
+  .side{width:100%;max-height:64px;border-bottom:1px solid var(--brd);order:2}
   .side .dock,.side .top{display:none}
   .list{display:flex;gap:6px;overflow-x:auto;padding:8px}
   .cat{display:none}
-  .ch{margin-bottom:0;white-space:nowrap;padding:8px 12px}
+  .ch{margin-bottom:0;white-space:nowrap;padding:6px 12px}
   .main{order:3;flex:1}
 }
 </style>
@@ -127,9 +122,14 @@ svg.svg-sm{width:16px;height:16px}
 
 <nav class="pane rail">
   <div>
-    <div class="ico act" title="Чаты" onclick="switchTab('chats', this)">С</div>
+    <div class="ico act" title="Чаты" onclick="switchTab(this)">С</div>
     <div class="ico wal-ico" title="Кошелёк" onclick="openModal('walletMod')">₽</div>
     <div class="ico live-ico" title="Прямой эфир" onclick="openModal('liveMod')">
       <svg class="svg-i" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
       <span class="live-badge-dot"></span>
     </div>
+    <div class="ico gis-ico" title="Отправить геопозицию" onclick="sendGeo()">
+      <svg class="svg-i" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+  </div>
+  <div>
