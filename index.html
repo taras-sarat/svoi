@@ -49,7 +49,7 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 <input class="minp" id="uName" placeholder="Имя и фамилия">
 <input class="minp" id="uNick" placeholder="@никнейм (например: @lotos)">
 <input class="minp" id="uCity" placeholder="Город (например: Партизанск)">
-<button type="button" class="mbtn" id="regBtn" onclick="startApp()">Войти в «Свои»</button>
+<button type="button" class="mbtn" onclick="startApp()">Войти в «Свои»</button>
 </div></div>
 
 <div class="mod" id="tMod"><div class="box"><div id="tBody"></div><button type="button" class="btn" style="margin-top:12px" onclick="closeMod()">Закрыть</button></div></div>
@@ -97,21 +97,21 @@ body{display:flex;height:100dvh;background:var(--bg);color:var(--txt);overflow:h
 
 <script>
 var CFG={PASS:"LOTOS105",FB:""};
-var defSrvs=[
-{id:'dm',name:'Личные и ИИ',chs:[{id:'saved',n:'Облако заметок'},{id:'ai',n:'Свой Ассистент (ИИ)'}]},
-{id:'main',name:'Главный центр «Свои»',chs:[{id:'gen',n:'основной'},{id:'trv',n:'попутчики-приморье'},{id:'wrk',n:'услуги-и-мастера'}]}
-];
-var srvs=defSrvs;
+
+var srvs=new Array(
+{id:'dm',name:'Личные и ИИ',chs:new Array({id:'saved',n:'Облако заметок'},{id:'ai',n:'Свой Ассистент (ИИ)'})},
+{id:'main',name:'Главный центр «Свои»',chs:new Array({id:'gen',n:'основной'},{id:'trv',n:'попутчики-приморье'},{id:'wrk',n:'услуги-и-мастера'})}
+);
 try{var savedS=JSON.parse(localStorage.getItem('sv_s'));if(savedS&&savedS.length)srvs=savedS;}catch(e){}
 
 var msgs={
-saved:[{id:'1',s:'Система «Свои» ☑️',t:'Здесь хранятся ваши личные заметки и файлы.',tm:'10:00'}],
-ai:[{id:'2',s:'Свой Ассистент ☑️',t:'Здравствуйте! Напишите задачу — помогу с текстом или расчётом.',tm:'10:00'}],
-gen:[{id:'3',s:'Администрация «Свои» ☑️',t:'Добро пожаловать в «Свои»!',tm:'10:01'}]
+saved:new Array({id:'1',s:'Система «Свои» ☑️',t:'Здесь хранятся ваши личные заметки и файлы.',tm:'10:00'}),
+ai:new Array({id:'2',s:'Свой Ассистент ☑️',t:'Здравствуйте! Напишите задачу — помогу с текстом или расчётом.',tm:'10:00'}),
+gen:new Array({id:'3',s:'Администрация «Свои» ☑️',t:'Добро пожаловать в «Свои»!',tm:'10:01'})
 };
 try{var savedM=JSON.parse(localStorage.getItem('sv_m'));if(savedM)msgs=savedM;}catch(e){}
 
-var board=[{a:'@alex ☑️',c:'Партизанск',t:'Поездки Партизанск — Владивосток в 07:30'}];
+var board=new Array({a:'@alex ☑️',c:'Партизанск',t:'Поездки Партизанск — Владивосток в 07:30'});
 try{var savedB=JSON.parse(localStorage.getItem('sv_b'));if(savedB&&savedB.length)board=savedB;}catch(e){}
 
 var uName='',uNick='',uCity='Партизанск',isAdm=false,coins=100;
@@ -178,7 +178,7 @@ renderMsg();
 function addSrv(){
 var n=prompt('Название пространства:');if(!n)return;
 var id='s_'+Date.now();
-srvs.push({id:id,name:n,chs:[{id:'c_'+Date.now(),n:'общий'}]});
+srvs.push({id:id,name:n,chs:new Array({id:'c_'+Date.now(),n:'общий'})});
 save();setSrv(id);
 }
 
