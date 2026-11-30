@@ -2,155 +2,149 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#05070c">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>СВОИ PRO</title>
-<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;СВОИ PRO&quot;,&quot;short_name&quot;:&quot;СВОИ&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#05070c&quot;,&quot;theme_color&quot;:&quot;#05070c&quot;}">
+<title>СВОИ</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#05070c;color:#f8fafc;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#05070c;color:#f8fafc;height:100dvh;overflow:hidden}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block}
+.scr{display:flex;flex-direction:column;height:100%;width:100%}
 .hide{display:none!important}
-.top{padding:12px 16px;background:rgba(13,17,28,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:8px}
-.btn{padding:8px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#161b29;color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.btn.gold{background:linear-gradient(135deg,#fde047,#f59e0b,#b45309);color:#05070c;border:none;font-weight:800}
+.top{padding:12px 16px;background:#0d111c;border-bottom:1px solid #1e2433;display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:8px}
+.btn{min-width:38px;height:38px;padding:0 10px;border-radius:12px;border:1px solid #262e40;background:#161b29;color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.gold{background:linear-gradient(135deg,#fde047,#f59e0b);color:#05070c;border:none;font-weight:800}
 .sbox{padding:10px 14px 4px}
-.sbox input,.bar input,.inp{width:100%;padding:11px 14px;border-radius:15px;border:1px solid rgba(255,255,255,.1);background:#0f131f;color:#fff;font-size:15px;outline:none}
+.sbox input,.bar input,.inp{width:100%;padding:11px 14px;border-radius:14px;border:1px solid #262e40;background:#0f131f;color:#fff;font-size:15px;outline:none}
 .list{flex:1;overflow-y:auto;padding:6px 10px 16px}
-.item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;cursor:pointer;margin-bottom:4px}
-.item:active{background:#161b29}
-.ava{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#fde047,#f59e0b);color:#05070c;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;cursor:pointer;margin-bottom:4px;background:#0a0d16}
+.ava{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#fde047,#f59e0b);color:#05070c;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .feed{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-.msg{background:#121622;border:1px solid rgba(255,255,255,.07);padding:10px 14px;border-radius:18px;border-bottom-left-radius:4px;max-width:82%;align-self:flex-start;font-size:14.5px;line-height:1.4;word-break:break-word}
-.msg.me{background:linear-gradient(135deg,#2b2210,#1f190c);border-color:rgba(251,191,36,.35);border-bottom-left-radius:18px;border-bottom-right-radius:4px;align-self:flex-end}
-.msg-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:2px}
-.msg small{font-size:11.5px;color:#fbbf24;font-weight:700}
+.msg{background:#121622;border:1px solid #1e2433;padding:10px 14px;border-radius:18px;max-width:80%;align-self:flex-start;font-size:14.5px;word-break:break-word}
+.msg.me{background:#2b2210;border-color:#b45309;align-self:flex-end}
+.msg small{display:block;font-size:11.5px;color:#fbbf24;font-weight:700;margin-bottom:2px}
 .msg.me small{display:none}
-.rep{border-left:2px solid #fbbf24;padding-left:8px;margin-bottom:5px;font-size:12px;color:#94a3b8;background:rgba(255,255,255,.03);border-radius:0 6px 6px 0}
-.msg img{max-width:100%;max-height:260px;border-radius:12px;margin-top:5px;display:block;cursor:zoom-in}
-.r-row{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
-.r-tag{font-size:11px;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);cursor:pointer}
+.msg img{max-width:100%;max-height:250px;border-radius:12px;margin-top:5px;display:block;cursor:pointer}
 .tm{font-size:10px;color:#64748b;text-align:right;margin-top:3px}
-.r-bar{padding:7px 14px;background:#161b29;border-top:1px solid rgba(251,191,36,.3);font-size:12.5px;color:#e2e8f0;display:flex;justify-content:space-between;align-items:center}
-.bar{padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0d111c;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:6px;align-items:center}
-.overlay{position:fixed;inset:0;background:rgba(5,7,12,.96);z-index:99;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
-.card{background:#121622;border:1px solid rgba(251,191,36,.35);border-radius:24px;padding:20px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
-video{width:100%;max-width:400px;height:60vh;background:#121622;border-radius:26px;object-fit:cover;border:2px solid #fbbf24}
-.c-btns{display:flex;gap:12px}
-.c-ico{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:#161b29;color:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bar{padding:8px 10px;background:#0d111c;border-top:1px solid #1e2433;display:flex;gap:6px;align-items:center}
+.overlay{position:fixed;inset:0;background:#05070c;z-index:99;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+.card{background:#121622;border:1px solid #fbbf24;border-radius:22px;padding:20px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+video{width:100%;max-width:400px;height:60vh;background:#121622;border-radius:24px;object-fit:cover;border:2px solid #fbbf24}
+.c-ico{width:52px;height:52px;border-radius:50%;border:1px solid #262e40;background:#161b29;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
 
-<div id="vList" style="display:flex;flex-direction:column;height:100%">
+<div id="vList" class="scr">
   <div class="top">
-    <div style="display:flex;align-items:center;gap:8px">
-      <b style="font-size:19px" id="uName">СВОИ</b>
-      <span id="netTag" style="font-size:10px;padding:2px 7px;border-radius:8px;background:rgba(251,191,36,.15);color:#fbbf24;font-weight:800">PRO</span>
-    </div>
+    <b style="font-size:19px" id="uName">СВОИ</b>
     <div style="display:flex;gap:6px">
-      <button class="btn" onclick="addChat()" title="Новый чат">+</button>
-      <button class="btn" onclick="openCfg()" title="Настройки">⚙</button>
+      <button class="btn" onclick="addChat()" title="Новый чат">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="btn" onclick="openCfg()" title="Настройки">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
     </div>
   </div>
-  <div class="sbox"><input id="qInp" placeholder="🔍 Поиск диалогов..." oninput="renderList(this.value)"></div>
+  <div class="sbox"><input id="qInp" placeholder="Поиск диалогов..." oninput="renderList(this.value)"></div>
   <div class="list" id="cList"></div>
 </div>
 
-<div id="vChat" class="hide" style="display:flex;flex-direction:column;height:100%">
+<div id="vChat" class="scr hide">
   <div class="top">
     <div style="display:flex;align-items:center;gap:10px;min-width:0">
-      <button class="btn" onclick="showList()">←</button>
-      <div class="ava" id="cAva" style="width:36px;height:36px;border-radius:12px;font-size:15px">С</div>
-      <div style="min-width:0">
-        <div id="cTitle" style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Чат</div>
-        <div style="font-size:11px;color:#22c55e">● в сети</div>
-      </div>
+      <button class="btn" onclick="showList()">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="ava" id="cAva" style="width:36px;height:36px;font-size:15px">С</div>
+      <b id="cTitle" style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Чат</b>
     </div>
     <div style="display:flex;gap:6px">
-      <button class="btn" onclick="openCall(false)" title="Аудиозвонок">📞</button>
-      <button class="btn gold" onclick="openCall(true)" title="Видеозвонок">📹</button>
+      <button class="btn" onclick="openCall(false)" title="Аудиозвонок">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </button>
+      <button class="btn gold" onclick="openCall(true)" title="Видеозвонок">
+        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      </button>
     </div>
   </div>
   <div class="feed" id="feed"></div>
-  <div id="rBar" class="r-bar hide">
-    <span id="rTxt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
-    <b style="color:#fbbf24;cursor:pointer;padding-left:10px" onclick="clearRep()">✕</b>
-  </div>
   <form class="bar" onsubmit="sendMsg(event)">
     <input type="file" id="fInp" accept="image/*" class="hide" onchange="sendImg(this)">
-    <button type="button" class="btn" onclick="document.getElementById('fInp').click()" title="Фото">📎</button>
+    <button type="button" class="btn" onclick="document.getElementById('fInp').click()" title="Прикрепить фото">
+      <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+    </button>
     <input id="mInp" placeholder="Сообщение..." autocomplete="off">
-    <button type="submit" class="btn gold">↑</button>
+    <button type="submit" class="btn gold">
+      <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
   </form>
 </div>
 
-<!-- Окно звонка -->
 <div id="mCall" class="overlay hide" style="justify-content:space-between">
-  <div style="text-align:center">
-    <h3 id="callName">Звонок</h3>
-    <div id="callSub" style="font-size:12px;color:#22c55e;margin-top:3px">● Соединение установлено</div>
-  </div>
+  <div style="text-align:center"><h3 id="callName">Звонок</h3><small style="color:#22c55e" id="callSub">В эфире</small></div>
   <video id="vid" autoplay playsinline muted></video>
-  <div id="audAvatar" class="ava hide" style="width:110px;height:110px;border-radius:36px;font-size:42px">С</div>
-  <div class="c-btns">
-    <button class="c-ico" id="micBtn" onclick="toggleMic()" title="Микрофон">🎤</button>
-    <button class="c-ico" id="camBtn" onclick="toggleCam()" title="Камера">📷</button>
-    <button class="c-ico" id="flipBtn" onclick="flipCam()" title="Сменить камеру">🔄</button>
-    <button class="c-ico" onclick="endCall()" style="background:#ef4444;border:none" title="Завершить">📞</button>
+  <div id="audAva" class="ava hide" style="width:100px;height:100px;border-radius:30px;font-size:38px">С</div>
+  <div style="display:flex;gap:14px">
+    <button class="c-ico" id="micBtn" onclick="toggleMic()" title="Микрофон">
+      <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+    <button class="c-ico" onclick="flipCam()" title="Сменить камеру">
+      <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    </button>
+    <button class="c-ico" onclick="endCall()" style="background:#ef4444;border:none" title="Завершить">
+      <svg viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg>
+    </button>
   </div>
 </div>
 
-<!-- Просмотр фото на весь экран -->
 <div id="mPhoto" class="overlay hide" onclick="this.classList.add('hide')">
-  <img id="fullImg" style="max-width:100%;max-height:82vh;border-radius:16px">
+  <img id="fullImg" style="max-width:100%;max-height:82vh;border-radius:14px">
   <button class="btn gold">Закрыть</button>
 </div>
 
-<!-- Настройки -->
 <div id="mCfg" class="overlay hide">
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <b>Настройки СВОИ PRO</b>
-      <button class="btn" onclick="document.getElementById('mCfg').classList.add('hide')">✕</button>
+      <b>Настройки</b>
+      <button class="btn" onclick="document.getElementById('mCfg').classList.add('hide')">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
-    <label style="font-size:12px;color:#94a3b8">Ваше имя</label>
-    <input id="cfgName" class="inp" placeholder="Имя">
-    <label style="font-size:12px;color:#94a3b8">Firebase URL (для переписки между телефонами)</label>
-    <input id="cfgFb" class="inp" placeholder="https://firebaseio.com">
+    <input id="cfgName" class="inp" placeholder="Ваше имя">
+    <input id="cfgFb" class="inp" placeholder="Firebase URL (необязательно)">
     <button class="btn gold" onclick="saveCfg()">Сохранить</button>
   </div>
 </div>
 
 <script>
-let db = JSON.parse(localStorage.getItem('svoi_adv')) || {
+let db = JSON.parse(localStorage.getItem('svoi_svg')) || {
   u: 'Алексей',
   fb: '',
   act: 'c1',
   chats: [
     { id: 'c1', n: 'Общий круг', a: 'С' },
-    { id: 'c2', n: 'Семья', a: '♥' },
-    { id: 'c3', n: 'Близкие', a: '⚡' },
-    { id: 'c4', n: 'Избранное', a: '✦' }
+    { id: 'c2', n: 'Семья', a: 'М' },
+    { id: 'c3', n: 'Близкие', a: 'Д' },
+    { id: 'c4', n: 'Избранное', a: 'И' }
   ],
-  m: { c1: [{ u: 'Максим', t: 'Продвинутая версия готова! Нажми на фото для зума или ↩ для ответа 🔥', tm: '14:20', r: ['🔥'] }] }
+  m: { c1: [{ u: 'Максим', t: 'Чат, отправка фото и звонки работают!', tm: '14:30' }] }
 };
-let rep = null;
-const save = () => localStorage.setItem('svoi_adv', JSON.stringify(db));
+const save = () => localStorage.setItem('svoi_svg', JSON.stringify(db));
 
 function renderList(q = '') {
   document.getElementById('uName').textContent = db.u;
-  document.getElementById('netTag').textContent = db.fb ? 'ONLINE' : 'PRO';
   document.getElementById('cList').innerHTML = db.chats
     .filter(c => c.n.toLowerCase().includes(q.toLowerCase()))
     .map(c => {
       const arr = db.m[c.id] || [];
       const item = arr.length ? arr.slice(-1).pop() : null;
-      const last = item ? (item.img ? '📷 Фотография' : item.t) : 'Нажмите, чтобы написать';
+      const last = item ? (item.img ? '[Фотография]' : item.t) : 'Нажмите, чтобы написать';
       return `<div class="item" onclick="openChat('${c.id}')">
         <div class="ava">${c.a || 'С'}</div>
         <div style="min-width:0;flex:1">
-          <div style="font-weight:700;font-size:15px;margin-bottom:2px">${c.n}</div>
+          <div style="font-weight:700;font-size:15px">${c.n}</div>
           <div style="font-size:12.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last}</div>
         </div>
       </div>`;
@@ -159,7 +153,3 @@ function renderList(q = '') {
 
 function openChat(id) {
   db.act = id;
-  const c = db.chats.find(x => x.id === id);
-  if (!c) return;
-  document.getElementById('cTitle').textContent = c.n;
-  document.getElementById('cAva').textContent = c.a || 'С';
