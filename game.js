@@ -1,184 +1,161 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#030407">
-<title>СВОИ</title>
-<style>
-:root{
---bg:#030407;--card:#11141d;--card2:#191e2b;--brd:rgba(255,255,255,.08);
---au:#fbbf24;--gold:linear-gradient(135deg,#fde047,#f59e0b,#b45309);
---txt:#f8fafc;--mut:#71717a;--grn:#22c55e
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at 18% 0%,rgba(245,158,11,.11),transparent 38%),radial-gradient(circle at 85% 100%,rgba(56,189,248,.09),transparent 42%),var(--bg);color:var(--txt);height:100dvh;display:flex;overflow:hidden}
-.hide{display:none!important}
-input,button{font-size:15px;border:none;outline:none;font-family:inherit}
-.app{display:flex;height:100%;width:100%}
-.side{width:345px;background:rgba(9,11,16,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-right:1px solid var(--brd);display:flex;flex-direction:column}
-.top{padding:14px 18px;background:rgba(12,14,20,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;min-height:62px}
-.title-grp{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;cursor:pointer}
-.badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:10px;background:rgba(251,191,36,.14);color:var(--au);border:1px solid rgba(251,191,36,.3)}
-.ico-btn{width:36px;height:36px;border-radius:12px;background:var(--card2);border:1px solid var(--brd);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
-.ico-btn:active{transform:scale(.92)}
-.search-box{padding:10px 14px 4px}
-.search-box input{background:#0d1017;border:1px solid var(--brd);border-radius:14px;padding:10px 14px;color:#fff;width:100%;font-size:14px}
-.list{flex:1;overflow-y:auto;padding:8px 10px}
-.chat-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;cursor:pointer;margin-bottom:4px;border:1px solid transparent}
-.chat-item:hover{background:rgba(255,255,255,.03)}
-.chat-item.act{background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(255,255,255,.03));border-color:rgba(251,191,36,.28)}
-.ava{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#1e2433,#11151f);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
-.chat-item.act .ava{background:var(--gold);color:#050608;border:none}
-.dot{position:absolute;bottom:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:var(--grn);border:2px solid #090b10}
-.main{flex:1;display:flex;flex-direction:column;position:relative}
-.feed{flex:1;padding:16px 16px 92px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-.msg{background:var(--card);border:1px solid var(--brd);padding:10px 14px;border-radius:20px;border-bottom-left-radius:5px;max-width:78%;align-self:flex-start;font-size:14.5px;line-height:1.42;word-break:break-word;animation:pop .18s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.msg.me{background:linear-gradient(135deg,#262114,#1a1710);border-color:rgba(251,191,36,.32);border-bottom-left-radius:20px;border-bottom-right-radius:5px;align-self:flex-end}
-.msg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:3px}
-.msg b{font-size:11.5px;color:var(--au);font-weight:700}
-.msg.me b{display:none}
-.reply-tag{border-left:2px solid var(--au);padding-left:8px;margin-bottom:5px;font-size:12px;color:#a1a1aa;background:rgba(255,255,255,.03);border-radius:0 6px 6px 0;padding-top:2px;padding-bottom:2px}
-.reacts{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
-.r-pill{font-size:11px;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--brd);cursor:pointer}
-.meta{font-size:10px;color:var(--mut);text-align:right;margin-top:4px}
-.dock{position:absolute;bottom:0;left:0;right:0;padding:8px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,#030407 60%,transparent)}
-.reply-bar{background:var(--card2);border:1px solid rgba(251,191,36,.3);border-bottom:none;border-radius:16px 16px 0 0;padding:7px 14px;font-size:12px;color:#d4d4d8;display:flex;justify-content:space-between;align-items:center}
-.bar{background:rgba(19,23,33,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:5px 6px 5px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.75)}
-.bar.with-reply{border-radius:0 0 24px 24px}
-.bar input{flex:1;background:transparent;color:#fff;padding:8px 0}
-.send{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#050608;font-weight:900;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.back{display:none;margin-right:8px}
-@media(max-width:768px){
-  .side{width:100%}
-  .main{width:100%;display:none}
-  body.open .side{display:none}
-  body.open .main{display:flex}
-  .back{display:flex}
-}
-</style>
-</head>
-<body>
-
-<div class="app">
-  <div class="side">
-    <div class="top">
-      <div class="title-grp" onclick="setProfile()" title="Нажмите, чтобы изменить имя или облако">
-        <span id="meTitle">СВОИ</span>
-        <span class="badge" id="syncTag">OLED PRO</span>
-      </div>
-      <div style="display:flex;gap:6px">
-        <button id="newChatBtn" class="ico-btn" title="Новый чат">+</button>
-        <button id="cfgBtn" class="ico-btn" title="Имя и Облако">⚙</button>
-      </div>
-    </div>
-    <div class="search-box"><input id="searchInp" placeholder="Поиск диалогов..."></div>
-    <div class="list" id="chatList"></div>
-  </div>
-
-  <div class="main">
-    <div class="top">
-      <div style="display:flex;align-items:center">
-        <button id="backBtn" class="ico-btn back">←</button>
-        <div class="ava" id="headAva" style="width:38px;height:38px;border-radius:13px;font-size:15px;margin-right:10px">С</div>
-        <div>
-          <div id="headName" style="font-size:15px;font-weight:700">Общий круг</div>
-          <div style="font-size:11px;color:var(--grn);font-weight:600">● в сети</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feed" id="feed"></div>
-
-    <div class="dock">
-      <div id="replyBar" class="reply-bar hide">
-        <span id="replyTxt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
-        <button id="cancelReply" style="background:none;color:var(--au);font-weight:800;cursor:pointer;padding-left:10px">✕</button>
-      </div>
-      <form class="bar" id="form">
-        <input id="msgInp" placeholder="Написать сообщение..." autocomplete="off">
-        <button type="submit" class="send">↑</button>
-      </form>
-    </div>
-  </div>
-</div>
-
-<script>
-const DEFAULT_CHATS = [
-  { id: 'c1', name: 'Общий круг', ava: 'С', on: 1 },
-  { id: 'c2', name: 'Семья', ava: '♥', on: 1 },
-  { id: 'c3', name: 'Близкие', ava: '⚡', on: 0 },
-  { id: 'c4', name: 'Заметки', ava: '✦', on: 0 }
-];
-
-let db = JSON.parse(localStorage.getItem('svoi_direct')) || {
-  u: 'Алексей',
-  fb: '',
-  act: 'c1',
-  chats: DEFAULT_CHATS,
-  m: {
-    c1: [{ u: 'Максим', t: 'Добро пожаловать в СВОИ! Теперь вход мгновенный 🔥', tm: '09:50', r: ['🔥'] }]
-  }
+let db = JSON.parse(localStorage.getItem('svoi_pro6')) || {
+  uid: 'u' + Math.random().toString(36).slice(2, 7), u: 'Алексей', fb: '', act: 'c1',
+  chats: [
+    { id: 'c1', g: 'Личные и группы', n: 'Общий круг', a: 'С' },
+    { id: 'c2', g: 'Личные и группы', n: 'Семья', a: '♥' },
+    { id: 'c3', g: 'Сервер СВОИ (Discord)', n: '# новости-клуба', a: '#', dc: 1 },
+    { id: 'c4', g: 'Сервер СВОИ (Discord)', n: '🔊 Лаунж-голос', a: '🔊', dc: 1 }
+  ],
+  m: { c1: [{ u: 'Максим', t: 'Всё работает! Нажми 🎮 для игры в Дурака 🔥', r: ['🔥'] }] }
 };
-let replyTo = null;
+let rep = null, stream = null, board = Array(9).fill(''), turn = '❌', over = false;
 const $ = id => document.getElementById(id);
-const save = () => localStorage.setItem('svoi_direct', JSON.stringify(db));
+const save = () => localStorage.setItem('svoi_pro6', JSON.stringify(db));
 
-function renderChats(q = '') {
-  $('chatList').innerHTML = db.chats
-    .filter(c => c.name.toLowerCase().includes(q.toLowerCase()))
-    .map(c => {
-      const arr = db.m[c.id] || [];
-      const last = arr.length ? arr[arr.length - 1].t : 'Начните диалог...';
-      return `<div class="chat-item ${db.act===c.id?'act':''}" onclick="openChat('${c.id}')">
-        <div class="ava">${c.ava}${c.on?'<span class="dot"></span>':''}</div>
-        <div style="min-width:0;flex:1">
-          <div style="font-weight:700;font-size:14.5px;margin-bottom:3px">${c.name}</div>
-          <div style="font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last}</div>
-        </div>
-      </div>`;
-    }).join('');
+function drawChats(q = '') {
+  let lg = '';
+  $('cList').innerHTML = db.chats.filter(c => c.n.toLowerCase().includes(q.toLowerCase())).map(c => {
+    const cat = c.g !== lg ? `<div class="cat">${lg = c.g}</div>` : '';
+    const arr = db.m[c.id] || [];
+    const last = arr.length ? (arr[arr.length - 1].img ? '📷 Фото' : arr[arr.length - 1].t) : 'Открыть чат';
+    return `${cat}<div class="ci ${db.act===c.id?'act':''}" onclick="goChat('${c.id}')"><div class="ava ${c.dc?'dc':''}">${c.a}</div><div style="min-width:0;flex:1"><b>${c.n}</b><div style="font-size:12px;color:#8892a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last}</div></div></div>`;
+  }).join('');
 }
 
-function renderFeed() {
-  const arr = db.m[db.act] || [];
-  $('feed').innerHTML = arr.map((x, idx) => {
-    const me = x.u === db.u;
-    const rep = x.rep ? `<div class="reply-tag">${x.rep}</div>` : '';
-    const rList = (x.r || []).map(e => `<span class="r-pill" onclick="toggleReact(${idx},'${e}')">${e}</span>`).join('');
-    return `<div class="msg ${me?'me':''}" ondblclick="toggleReact(${idx},'🔥')">
-      <div class="msg-head"><b>${x.u}</b><span onclick="setReply(${idx})" style="font-size:11px;color:var(--mut);cursor:pointer">↩</span></div>
-      ${rep}${x.t}
-      <div class="reacts">${rList}<span class="r-pill" onclick="toggleReact(${idx},'❤️')">+</span></div>
-      <div class="meta">${x.tm || ''} ${me?'<span style="color:var(--au)">✓✓</span>':''}</div>
-    </div>`;
-  }).join('');
+function drawFeed() {
+  $('feed').innerHTML = (db.m[db.act] || []).map((x, i) => `<div class="msg ${x.u===db.u?'me':''}" ondblclick="react(${i})"><small>${x.u} <span onclick="setRep(${i})" style="color:#94a3b8;cursor:pointer;float:right">↩</span></small>${x.rep?`<div class="rep">${x.rep}</div>`:''}${x.t?`<div>${x.t}</div>`:''}${x.img?`<img src="${x.img}">`:''}${(x.r||[]).length?`<div style="font-size:12px;margin-top:4px">${x.r.join(' ')}</div>`:''}</div>`).join('');
   $('feed').scrollTop = 999999;
 }
 
-window.openChat = id => {
-  db.act = id;
-  const c = db.chats.find(x => x.id === id);
-  if (!c) return;
-  $('headName').textContent = c.name;
-  $('headAva').textContent = c.ava;
-  document.body.classList.add('open');
-  save();
-  renderChats($('searchInp').value);
-  renderFeed();
-  pull();
+window.goChat = id => { db.act = id; const c = db.chats.find(x => x.id === id); if (!c) return; $('hName').textContent = c.n; if (id === 'c4') $('vBar').classList.remove('hide'); document.body.classList.add('open'); save(); drawChats($('qInp').value); drawFeed(); pull(); };
+window.setRep = i => { const m = db.m[db.act][i]; rep = `${m.u}: ${m.t || 'Фото'}`; $('repTxt').textContent = '↪ ' + rep; $('repBox').classList.remove('hide'); $('mInp').focus(); };
+window.react = i => { const m = db.m[db.act][i]; m.r = m.r && m.r.length ? [] : ['🔥']; save(); drawFeed(); };
+
+function push(data) {
+  const msg = { u: db.u, rep, r: [], ts: Date.now(), ...data };
+  rep = null; $('repBox').classList.add('hide');
+  (db.m[db.act] = db.m[db.act] || []).push(msg);
+  save(); drawChats($('qInp').value); drawFeed();
+  if (db.fb) fetch(`${db.fb}/svoi_${db.act}.json`, { method: 'POST', body: JSON.stringify(msg) });
+}
+
+/* === ДУРАК ОНЛАЙН === */
+const SUITS = ['♠', '♣', '♥', '♦'], RANKS = ['6','7','8','9','10','В','Д','К','Т'];
+let dk = { deck: [], trump: '♠', p1: null, p2: null, h1: [], h2: [], table: [], atk: 1, sel: 0, over: false };
+
+function newDurak() {
+  let cards = [];
+  SUITS.forEach(s => RANKS.forEach((r, v) => cards.push({ s, r, v, red: s === '♥' || s === '♦' })));
+  cards.sort(() => Math.random() - 0.5);
+  dk = { deck: cards, trump: cards.s, p1: { id: db.uid, name: db.u }, p2: db.fb ? null : { id: 'bot', name: 'Бот' }, h1: [], h2: [], table: [], atk: 1, sel: 0, over: false };
+  dealCards(); saveDurak();
+  push({ t: `🃏 ${db.u} создал стол в «Дурака»! Нажмите 🎮 -> «Сесть 2-м»` });
+}
+
+function dealCards() {
+  const f = dk.atk === 1 ? dk.h1 : dk.h2, s = dk.atk === 1 ? dk.h2 : dk.h1;
+  while (f.length < 6 && dk.deck.length) f.push(dk.deck.pop());
+  while (s.length < 6 && dk.deck.length) s.push(dk.deck.pop());
+  [dk.h1, dk.h2].forEach(h => h.sort((a, b) => ((a.s === dk.trump) - (b.s === dk.trump)) || (a.v - b.v)));
+}
+
+function saveDurak() { renderDurak(); if (db.fb) fetch(`${db.fb}/durak_${db.act}.json`, { method: 'PUT', body: JSON.stringify(dk) }); }
+const canBeat = (a, d) => (d.s === a.s && d.v > a.v) || (d.s === dk.trump && a.s !== dk.trump);
+const myRole = () => (dk.p1 && dk.p1.id === db.uid) ? 1 : ((dk.p2 && dk.p2.id === db.uid) ? 2 : 0);
+
+$('dJoinBtn').onclick = () => {
+  if (!dk.p1) return newDurak();
+  if (dk.p1.id === db.uid) return alert('Вы уже Игрок 1!');
+  dk.p2 = { id: db.uid, name: db.u }; saveDurak();
+  push({ t: `🃏 ${db.u} сел вторым за стол в «Дурака»!` });
 };
 
-window.setReply = idx => {
-  const m = (db.m[db.act] || [])[idx];
-  if (!m) return;
-  replyTo = `${m.u}: ${m.t}`;
-  $('replyTxt').textContent = '↪ ' + replyTo;
-  $('replyBar').classList.remove('hide');
-  $('form').classList.add('with-reply');
-  $('msgInp').focus();
+window.selPair = idx => { dk.sel = idx; renderDurak(); };
+window.playCard = idx => {
+  const r = myRole(); if (dk.over || !r || !dk.p2) return;
+  const h = r === 1 ? dk.h1 : dk.h2, c = h[idx];
+  if (dk.atk === r) {
+    if (dk.table.length >= 6) return;
+    if (dk.table.length && !dk.table.flatMap(p => [p.a.v, p.d ? p.d.v : -1]).includes(c.v)) return alert('Подкидывайте только тот же номинал!');
+    h.splice(idx, 1); dk.table.push({ a: c, d: null }); dk.sel = dk.table.length - 1;
+    checkWin(); saveDurak();
+    if (dk.p2.id === 'bot' && !dk.over) setTimeout(() => {
+      const p = dk.table.find(x => !x.d), bi = dk.h2.findIndex(x => canBeat(p.a, x));
+      if (bi >= 0) p.d = dk.h2.splice(bi, 1);
+      else { dk.table.forEach(x => { dk.h2.push(x.a); if (x.d) dk.h2.push(x.d); }); dk.table = []; dealCards(); }
+      checkWin(); saveDurak();
+    }, 450);
+  } else {
+    let p = dk.table[dk.sel]; if (!p || p.d) p = dk.table.find(x => !x.d);
+    if (!p || !canBeat(p.a, c)) return alert('Эта карта не бьёт!');
+    p.d = h.splice(idx, 1);
+    const no = dk.table.findIndex(x => !x.d); if (no >= 0) dk.sel = no;
+    checkWin(); saveDurak();
+    if (dk.p2.id === 'bot' && !dk.over) setTimeout(() => {
+      const vals = dk.table.flatMap(x => [x.a.v, x.d ? x.d.v : -1]);
+      const ei = dk.h2.findIndex(x => vals.includes(x.v) && x.s !== dk.trump);
+      if (ei >= 0 && dk.h1.length) { dk.table.push({ a: dk.h2.splice(ei, 1), d: null }); dk.sel = dk.table.length - 1; }
+      else { dk.table = []; dk.atk = 1; dealCards(); }
+      checkWin(); saveDurak();
+    }, 450);
+  }
 };
 
-window.toggleReact = (idx, emo) => {
-  const m = (db.m[db.act] || [])[idx];
+$('dActBtn').onclick = () => {
+  const r = myRole(); if (!r || dk.over || !dk.table.length) return;
+  if (dk.atk === r) {
+    if (dk.table.some(p => !p.d)) return alert('Соперник ещё не отбился!');
+    dk.table = []; dk.atk = dk.atk === 1 ? 2 : 1; dealCards(); checkWin(); saveDurak();
+    if (dk.p2.id === 'bot' && dk.atk === 2 && !dk.over) setTimeout(() => { dk.table.push({ a: dk.h2.splice(0, 1), d: null }); dk.sel = 0; checkWin(); saveDurak(); }, 450);
+  } else {
+    const h = r === 1 ? dk.h1 : dk.h2;
+    dk.table.forEach(p => { h.push(p.a); if (p.d) h.push(p.d); });
+    dk.table = []; dealCards(); checkWin(); saveDurak();
+    if (dk.p2.id === 'bot' && dk.atk === 2 && !dk.over) setTimeout(() => { dk.table.push({ a: dk.h2.splice(0, 1), d: null }); checkWin(); saveDurak(); }, 450);
+  }
+};
+
+function checkWin() {
+  if (dk.deck.length) return;
+  if (!dk.h1.length) { dk.over = true; push({ t: `🏆 Дурак: Победил ${dk.p1.name}!` }); }
+  else if (!dk.h2.length) { dk.over = true; push({ t: `🏆 Дурак: Победил ${dk.p2.name}!` }); }
+}
+
+function renderDurak() {
+  const r = myRole(), red = dk.trump === '♥' || dk.trump === '♦';
+  $('dTrump').innerHTML = `<span style="color:${red?'#f43f5e':'#fff'}">${dk.trump}</span>`;
+  $('dDeck').textContent = (dk.deck || []).length;
+  const opp = r === 1 ? (dk.h2 || []) : (dk.h1 || []);
+  $('dOppInfo').textContent = `${r === 1 ? (dk.p2 ? dk.p2.name : 'Ждём...') : (dk.p1 ? dk.p1.name : 'Игрок 1')}: ${opp.length}`;
+  $('dMsg').textContent = dk.over ? 'Игра окончена!' : (!dk.p2 ? 'Ждём 2-го игрока...' : (!r ? 'Нажмите «Сесть 2-м»' : (dk.atk === r ? '⚔️ Ваш ход' : '🛡️ Ваша защита')));
+  $('dActBtn').textContent = dk.atk === r ? 'Бито ✓' : 'Взять 📥';
+  $('dTable').innerHTML = (dk.table || []).length ? dk.table.map((p, i) => `<div class="d-pair" onclick="selPair(${i})"><div class="card ${p.a.red?'red':''} ${!p.d&&dk.sel===i?'sel':''}"><span>${p.a.r}</span><span>${p.a.s}</span></div>${p.d?`<div class="card def ${p.d.red?'red':''}"><span>${p.d.r}</span><span>${p.d.s}</span></div>`:''}</div>`).join('') : '<small style="color:#4ade80">Стол пуст</small>';
+  const h = r === 1 ? (dk.h1 || []) : (r === 2 ? (dk.h2 || []) : []);
+  $('dHand').innerHTML = h.map((c, i) => `<div class="card ${c.red?'red':''}" onclick="playCard(${i})"><span>${c.r}</span><span>${c.s}</span></div>`).join('');
+}
+$('dNewBtn').onclick = newDurak;
+
+async function pull() {
+  if (!db.fb) return;
+  try {
+    const r = await fetch(`${db.fb}/svoi_${db.act}.json`), d = await r.json();
+    if (d) { db.m[db.act] = Object.values(d).sort((a, b) => a.ts - b.ts); save(); drawChats($('qInp').value); drawFeed(); }
+    const dr = await fetch(`${db.fb}/durak_${db.act}.json`), dd = await dr.json();
+    if (dd && dd.p1) { dk = { deck: [], h1: [], h2: [], table: [], ...dd }; renderDurak(); }
+  } catch (e) {}
+}
+
+function renderTtt(st) {
+  $('tttStat').textContent = st || (over ? 'Конец' : `Ход: ${turn}`);
+  $('tttGrid').innerHTML = board.map((v, i) => `<div class="cell ${v==='⭕'?'o':''}" onclick="stepTtt(${i})">${v}</div>`).join('');
+}
+window.stepTtt = i => {
+  if (over || board[i]) return; board[i] = turn;
+  if ([,,,,,,,].some(w => w.every(k => board[k] === turn))) { over = true; renderTtt(`🏆 Победил ${turn}!`); push({ t: `🏆 Крестики-нолики: победил ${db.u}!` }); }
+  else if (!board.includes('')) { over = true; renderTtt('Ничья!'); }
+  else { turn = turn === '❌' ? '⭕' : '❌'; renderTtt(); }
+};
+$('tttReset').onclick = () => { board = Array(9).fill(''); turn = '❌'; over = false; renderTtt(); };
+$('gameBtn').onclick = () => { $('gameMod').classList.remove('hide'); if (!dk.p1) newDurak(); else renderDurak(); renderTtt(); pull(); };
+$('closeGame').onclick = () => $('gameMod').classList.add('hide');
+$('tabDurak').onclick = () => { $('gDurak').classList.remove('hide'); $('gTtt').classList.add('hide'); $('tabDurak').classList.add('gold'); $('tabTtt').classList.remove('gold'); };
