@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#030407">
 <title>СВОИ</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -11,7 +12,7 @@ body{background:#030407;color:#fff;height:100dvh;display:flex;overflow:hidden}
 .app{display:flex;width:100%;height:100%}
 .side{width:340px;background:#0a0c12;border-right:1px solid #1e222d;display:flex;flex-direction:column}
 .top{padding:13px 16px;background:#0f121a;border-bottom:1px solid #1e222d;display:flex;justify-content:space-between;align-items:center;font-weight:800;gap:6px}
-.ibtn{min-width:34px;height:34px;padding:0 8px;border-radius:10px;border:1px solid #272c3a;background:#161a24;color:#fff;font-size:14px;cursor:pointer}
+.ibtn{min-width:34px;height:34px;padding:0 9px;border-radius:10px;border:1px solid #272c3a;background:#161a24;color:#fff;font-size:14px;cursor:pointer}
 .ibtn.gold{background:linear-gradient(135deg,#fde047,#f59e0b);color:#000;border:none;font-weight:900}
 .sbox{padding:10px}
 .sbox input,.bar input{width:100%;padding:10px 13px;border-radius:14px;border:1px solid #272c3a;background:#131720;color:#fff;font-size:14px;outline:none}
@@ -31,7 +32,7 @@ body{background:#030407;color:#fff;height:100dvh;display:flex;overflow:hidden}
 .gbox{background:#11141d;border:1px solid #fbbf24;border-radius:22px;padding:14px;width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:8px}
 .tbl{min-height:95px;background:#092117;border:1px solid #15803d;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
 .hand{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-height:140px;overflow-y:auto}
-.crd{width:42px;height:60px;background:#fff;color:#000;border-radius:7px;font-weight:900;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:2px solid #cbd5e1}
+.crd{width:42px;height:60px;background:#fff;color:#000;border-radius:7px;font-weight:900;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:2px solid #cbd5e1;user-select:none}
 .crd.red{color:#dc2626}
 .crd.def{margin-left:-18px;margin-top:10px;border-color:#22c55e}
 .mod video{width:100%;max-width:380px;height:55vh;object-fit:cover;border-radius:20px;background:#131720;border:2px solid #fbbf24}
@@ -48,7 +49,7 @@ body.open .main{display:flex}
 <div class="app">
   <div class="side">
     <div class="top">
-      <span id="uTitle">СВОИ · OLED</span>
+      <span id="uTitle">СВОИ</span>
       <div style="display:flex;gap:6px">
         <button class="ibtn" id="addBtn">+</button>
         <button class="ibtn" id="cfgBtn">⚙</button>
@@ -98,8 +99,8 @@ body.open .main{display:flex}
 </div>
 
 <script>
-let db=JSON.parse(localStorage.getItem('svoi_ok'))||{uid:'u'+Math.random().toString(36).slice(2,6),u:'Алексей',fb:'',act:'c1',chats:[{id:'c1',n:'Общий круг',a:'С'},{id:'c2',n:'Семья',a:'♥'},{id:'c3',n:'# клуб-discord',a:'#'},{id:'c4',n:'Заметки',a:'✦'}],m:{c1:[{u:'Максим',t:'Чат, фото 📎, видео 📹 и Дурак 🎮 готовы! 🔥'}]}};
-const $=id=>document.getElementById(id),save=()=>localStorage.setItem('svoi_ok',JSON.stringify(db));
+let db=JSON.parse(localStorage.getItem('svoi_v10'))||{uid:'u'+Math.random().toString(36).slice(2,6),u:'Алексей',fb:'',act:'c1',chats:[{id:'c1',n:'Общий круг',a:'С'},{id:'c2',n:'Семья',a:'♥'},{id:'c3',n:'# клуб-discord',a:'#'},{id:'c4',n:'Заметки',a:'✦'}],m:{c1:[{u:'Максим',t:'Чат, фото 📎, видео 📹 и Дурак 🎮 готовы! 🔥'}]}};
+const $=id=>document.getElementById(id),save=()=>localStorage.setItem('svoi_v10',JSON.stringify(db));
 let strm=null,dk={deck:[],trump:'♠',p1:null,p2:null,h1:[],h2:[],tbl:[],atk:1,over:false};
 
 function drawChats(q=''){
@@ -120,38 +121,31 @@ const S=['♠','♣','♥','♦'],R=['6','7','8','9','10','В','Д','К','Т'];
 const role=()=>dk.p1&&dk.p1.id===db.uid?1:(dk.p2&&dk.p2.id===db.uid?2:0);
 const beat=(a,d)=>(d.s===a.s&&d.v>a.v)||(d.s===dk.trump&&a.s!==dk.trump);
 function deal(){const f=dk.atk===1?dk.h1:dk.h2,s=dk.atk===1?dk.h2:dk.h1;while(f.length<6&&dk.deck.length)f.push(dk.deck.pop());while(s.length<6&&dk.deck.length)s.push(dk.deck.pop());}
-function saveDk(){drawDk();if(db.fb)fetch(`${db.fb}/dk_${db.act}.json`,{method:'PUT',body:JSON.stringify(dk)});}
+function winCheck(){if(!dk.deck.length&&!dk.over){if(!dk.h1.length){dk.over=true;push({t:`🏆 Дурак: Победил ${dk.p1.n}!`});}else if(!dk.h2.length){dk.over=true;push({t:`🏆 Дурак: Победил ${dk.p2.n}!`});}}}
+function saveDk(){winCheck();drawDk();if(db.fb)fetch(`${db.fb}/dk_${db.act}.json`,{method:'PUT',body:JSON.stringify(dk)});}
 function newDk(){
   let c=[];S.forEach(s=>R.forEach((r,v)=>c.push({s,r,v,red:s==='♥'||s==='♦'})));c.sort(()=>Math.random()-.5);
-  dk={deck:c,trump:c.s,p1:{id:db.uid,n:db.u},p2:db.fb?null:{id:'bot',n:'Бот'},h1:[],h2:[],tbl:[],atk:1,over:false};
+  dk={deck:c,trump:c[0].s,p1:{id:db.uid,n:db.u},p2:db.fb?null:{id:'bot',n:'Бот'},h1:[],h2:[],tbl:[],atk:1,over:false};
   deal();saveDk();push({t:`🃏 ${db.u} создал стол в «Дурака»!`});
 }
 $('dNw').onclick=newDk;
-$('dJn').onclick=()=>{if(!dk.p1)return newDk();if(dk.p1.id===db.uid)return;dk.p2={id:db.uid,n:db.u};saveDk();};
+$('dJn').onclick=()=>{if(!dk.p1)return newDk();if(dk.p1.id===db.uid)return alert('Вы уже Игрок 1');dk.p2={id:db.uid,n:db.u};saveDk();};
 window.pCrd=i=>{
   const r=role();if(dk.over||!r||!dk.p2)return;
   const h=r===1?dk.h1:dk.h2,c=h[i];
   if(dk.atk===r){
     if(dk.tbl.length&&!dk.tbl.flatMap(p=>[p.a.v,p.d?p.d.v:-1]).includes(c.v))return alert('Только тот же номинал!');
     h.splice(i,1);dk.tbl.push({a:c,d:null});saveDk();
-    if(dk.p2.id==='bot')setTimeout(()=>{const p=dk.tbl.find(x=>!x.d),bi=dk.h2.findIndex(x=>beat(p.a,x));if(bi>=0)p.d=dk.h2.splice(bi,1);else{dk.tbl.forEach(x=>{dk.h2.push(x.a);if(x.d)dk.h2.push(x.d);});dk.tbl=[];deal();}saveDk();},400);
+    if(dk.p2.id==='bot'&&!dk.over)setTimeout(()=>{const p=dk.tbl.find(x=>!x.d),bi=dk.h2.findIndex(x=>beat(p.a,x));if(bi>=0)p.d=dk.h2.splice(bi,1);else{dk.tbl.forEach(x=>{dk.h2.push(x.a);if(x.d)dk.h2.push(x.d);});dk.tbl=[];deal();}saveDk();},400);
   }else{
-    const p=dk.tbl.find(x=>!x.d);if(!p||!beat(p.a,c))return alert('Не бьёт!');
+    const p=dk.tbl.find(x=>!x.d);if(!p||!beat(p.a,c))return alert('Эта карта не бьёт!');
     p.d=h.splice(i,1);saveDk();
-    if(dk.p2.id==='bot')setTimeout(()=>{dk.tbl=[];dk.atk=1;deal();saveDk();},400);
+    if(dk.p2.id==='bot'&&!dk.over)setTimeout(()=>{dk.tbl=[];dk.atk=1;deal();saveDk();},400);
   }
 };
-$('dAct').onclick=()=>{
-  const r=role();if(!r||!dk.tbl.length)return;
-  if(dk.atk===r){if(dk.tbl.some(p=>!p.d))return alert('Не отбито!');dk.tbl=[];dk.atk=dk.atk===1?2:1;deal();saveDk();}
-  else{const h=r===1?dk.h1:dk.h2;dk.tbl.forEach(p=>{h.push(p.a);if(p.d)h.push(p.d);});dk.tbl=[];deal();saveDk();}
+$('dActBtn').onclick=()=>{
+  const r=role();if(!r||dk.over||!dk.tbl.length)return;
+  if(dk.atk===r){if(dk.tbl.some(p=>!p.d))return alert('Не отбито!');dk.tbl=[];dk.atk=dk.atk===1?2:1;deal();saveDk();if(dk.p2.id==='bot'&&dk.atk===2&&!dk.over)setTimeout(()=>{if(dk.h2.length){dk.tbl.push({a:dk.h2.splice(0,1)[0],d:null});saveDk();}},400);}
+  else{const h=r===1?dk.h1:dk.h2;dk.tbl.forEach(p=>{h.push(p.a);if(p.d)h.push(p.d);});dk.tbl=[];deal();saveDk();if(dk.p2.id==='bot'&&dk.atk===2&&!dk.over)setTimeout(()=>{if(dk.h2.length){dk.tbl.push({a:dk.h2.splice(0,1)[0],d:null});saveDk();}},400);}
 };
 function drawDk(){
-  const r=role();$('dTr').textContent=dk.trump;$('dDk').textContent=(dk.deck||[]).length;
-  $('dSt').textContent=!dk.p2?'Ждём 2-го игрока...':(dk.atk===r?'⚔️ Ваш ход':'🛡️ Защита');
-  $('dTbl').innerHTML=(dk.tbl||[]).map(p=>`<div style="display:inline-flex"><div class="crd ${p.a.red?'red':''}">${p.a.r}${p.a.s}</div>${p.d?`<div class="crd def ${p.d.red?'red':''}">${p.d.r}${p.d.s}</div>`:''}</div>`).join('');
-  const h=r===1?(dk.h1||[]):(r===2?(dk.h2||[]):[]);
-  $('dHnd').innerHTML=h.map((c,i)=>`<div class="crd ${c.red?'red':''}" onclick="pCrd(${i})">${c.r}${c.s}</div>`).join('');
-}
-
-async function pull(){
