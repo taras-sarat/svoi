@@ -36,9 +36,9 @@ body{background:#030407;color:#fff;height:100dvh;display:flex;overflow:hidden}
 .gbox{background:#11141d;border:1px solid #fbbf24;border-radius:24px;padding:15px;width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;gap:9px}
 .d-table{min-height:115px;background:#092117;border:1px solid #15803d;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .d-pair{position:relative;display:inline-flex;align-items:center}
-.card{width:46px;height:66px;background:#fff;color:#0f172a;border-radius:8px;font-weight:900;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5);user-select:none;border:2px solid #cbd5e1;transition:.15s}
+.card{width:46px;height:66px;background:#fff;color:#0f172a;border-radius:8px;font-weight:900;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5);user-select:none;border:2px solid #cbd5e1}
 .card.red{color:#dc2626}
-.card.sel{border-color:#fbbf24;transform:translateY(-5px);box-shadow:0 0 12px #fbbf24}
+.card.sel{border-color:#fbbf24;transform:translateY(-5px)}
 .card.def{margin-left:-24px;margin-top:14px;transform:rotate(8deg);border-color:#22c55e}
 .d-hand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:155px;overflow-y:auto;padding:4px}
 .ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
@@ -79,9 +79,9 @@ body.open .main{display:flex}
         <span id="hName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Общий круг</span>
       </div>
       <div style="display:flex;gap:5px">
-        <button class="ibtn" id="gameBtn" title="Игры на двоих">🎮</button>
-        <button class="ibtn" id="vJoin" title="Голос">🔊</button>
-        <button class="ibtn gold" id="callBtn" title="Видеозвонок">📹</button>
+        <button class="ibtn" id="gameBtn">🎮</button>
+        <button class="ibtn" id="vJoin">🔊</button>
+        <button class="ibtn gold" id="callBtn">📹</button>
       </div>
     </div>
     <div id="repBox" class="hide" style="padding:6px 14px;background:#181c28;font-size:12px;display:flex;justify-content:space-between">
@@ -98,19 +98,16 @@ body.open .main{display:flex}
   </div>
 </div>
 
-<!-- Игровой клуб -->
 <div class="mod hide" id="gameMod">
   <div class="gbox">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <b>🎮 Онлайн-игры на двоих</b>
+      <b>🎮 Игры на двоих</b>
       <button class="ibtn" id="closeGame">✕</button>
     </div>
     <div style="display:flex;gap:5px">
-      <button class="ibtn gold" style="flex:1" id="tabDurak">🃏 Дурак Онлайн</button>
+      <button class="ibtn gold" style="flex:1" id="tabDurak">🃏 Дурак</button>
       <button class="ibtn" style="flex:1" id="tabTtt">❌⭕ Крестики</button>
     </div>
-
-    <!-- Дурак на двоих онлайн -->
     <div id="gDurak">
       <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#94a3b8;margin-bottom:5px">
         <span>Козырь: <b id="dTrump" style="font-size:14px">♠</b></span>
@@ -120,14 +117,12 @@ body.open .main{display:flex}
       <div id="dMsg" style="font-size:12.5px;color:#fbbf24;font-weight:700;margin-bottom:6px">Создайте стол или сядьте вторым</div>
       <div class="d-table" id="dTable"></div>
       <div class="d-hand" id="dHand"></div>
-      <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">
+      <div style="display:flex;gap:5px;margin-top:6px">
         <button class="ibtn gold" style="flex:1" id="dActBtn">Бито / Взять</button>
         <button class="ibtn" id="dJoinBtn">Сесть 2-м</button>
         <button class="ibtn" id="dNewBtn">Новый стол</button>
       </div>
     </div>
-
-    <!-- Крестики-нолики -->
     <div id="gTtt" class="hide">
       <small id="tttStat" style="color:#fbbf24">Ход: ❌</small>
       <div class="ttt" id="tttGrid"></div>
@@ -136,7 +131,6 @@ body.open .main{display:flex}
   </div>
 </div>
 
-<!-- Видеозвонок -->
 <div class="mod hide" id="callScr">
   <h3 id="callTitle">Видеозвонок Своих</h3>
   <video id="camVid" autoplay playsinline muted></video>
@@ -146,26 +140,6 @@ body.open .main{display:flex}
   </div>
 </div>
 
-<script>
-let db = JSON.parse(localStorage.getItem('svoi_pro5')) || {
-  uid: 'u' + Math.random().toString(36).slice(2, 7),
-  u: 'Алексей', fb: '', act: 'c1',
-  chats: [
-    { id: 'c1', g: 'Личные и группы', n: 'Общий круг', a: 'С' },
-    { id: 'c2', g: 'Личные и группы', n: 'Семья', a: '♥' },
-    { id: 'c3', g: 'Сервер СВОИ (Discord)', n: '# новости-клуба', a: '#', dc: 1 },
-    { id: 'c4', g: 'Сервер СВОИ (Discord)', n: '🔊 Лаунж-голос', a: '🔊', dc: 1 }
-  ],
-  m: { c1: [{ u: 'Максим', t: 'Добавили онлайн-Дурака на двоих в 🎮! Подключайте Firebase в ⚙ и играйте вдвоём 🔥', r: ['🔥'] }] }
-};
-let rep = null, stream = null, board = Array(9).fill(''), turn = '❌', over = false;
-const $ = id => document.getElementById(id);
-const save = () => localStorage.setItem('svoi_pro5', JSON.stringify(db));
-
-function drawChats(q = '') {
-  let lastG = '';
-  $('cList').innerHTML = db.chats.filter(c => c.n.toLowerCase().includes(q.toLowerCase())).map(c => {
-    const cat = c.g !== lastG ? `<div class="cat">${lastG = c.g}</div>` : '';
-    const arr = db.m[c.id] || [];
-    const last = arr.length ? (arr[arr.length - 1].img ? '📷 Фото' : arr[arr.length - 1].t) : 'Нажмите, чтобы открыть';
-    return `${cat}<div class="ci ${db.act===c.id?'act':''}" onclick="goChat('${c.id}')">
+<script src="game.js"></script>
+</body>
+</html>
