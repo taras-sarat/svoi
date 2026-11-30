@@ -2,98 +2,164 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>СВОИ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>СВОИ PRO</title>
+<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;СВОИ PRO&quot;,&quot;short_name&quot;:&quot;СВОИ&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#05070c&quot;,&quot;theme_color&quot;:&quot;#05070c&quot;}">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#030407;color:#fff;height:100dvh;display:flex;overflow:hidden}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#05070c;color:#f8fafc;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .hide{display:none!important}
-.app{display:flex;width:100%;height:100%}
-.side{width:340px;background:#0a0c12;border-right:1px solid #1e222d;display:flex;flex-direction:column}
-.top{padding:13px 16px;background:#0f121a;border-bottom:1px solid #1e222d;display:flex;justify-content:space-between;align-items:center;font-weight:800;gap:6px}
-.ibtn{min-width:34px;height:34px;padding:0 8px;border-radius:10px;border:1px solid #272c3a;background:#161a24;color:#fff;font-size:14px;cursor:pointer}
-.ibtn.gold{background:linear-gradient(135deg,#fde047,#f59e0b);color:#000;border:none;font-weight:900}
-.sbox{padding:10px}
-.sbox input,.bar input{width:100%;padding:10px 13px;border-radius:14px;border:1px solid #272c3a;background:#131720;color:#fff;font-size:14px;outline:none}
-.list{flex:1;overflow-y:auto;padding:0 10px 10px}
-.ci{display:flex;align-items:center;gap:12px;padding:11px;border-radius:16px;cursor:pointer;margin-bottom:4px;border:1px solid transparent}
-.ci.act{background:#181c28;border-color:#fbbf24}
-.ava{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#fde047,#f59e0b);color:#000;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.main{flex:1;display:flex;flex-direction:column;background:#030407}
+.top{padding:12px 16px;background:rgba(13,17,28,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:8px}
+.btn{padding:8px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#161b29;color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn.gold{background:linear-gradient(135deg,#fde047,#f59e0b,#b45309);color:#05070c;border:none;font-weight:800}
+.sbox{padding:10px 14px 4px}
+.sbox input,.bar input,.inp{width:100%;padding:11px 14px;border-radius:15px;border:1px solid rgba(255,255,255,.1);background:#0f131f;color:#fff;font-size:15px;outline:none}
+.list{flex:1;overflow-y:auto;padding:6px 10px 16px}
+.item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;cursor:pointer;margin-bottom:4px}
+.item:active{background:#161b29}
+.ava{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#fde047,#f59e0b);color:#05070c;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .feed{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-.msg{background:#131720;border:1px solid #222736;padding:10px 14px;border-radius:18px;max-width:78%;align-self:flex-start;font-size:14.5px;word-break:break-word}
-.msg.me{background:#292212;border-color:#b45309;align-self:flex-end}
-.msg small{display:block;font-size:11px;color:#fbbf24;font-weight:700;margin-bottom:2px}
-.msg img{max-width:100%;max-height:220px;border-radius:12px;margin-top:4px;display:block}
-.bar{padding:8px;background:#0f121a;border-top:1px solid #1e222d;display:flex;gap:6px}
-.bk{display:none;margin-right:6px}
-.mod{position:fixed;inset:0;background:rgba(3,4,7,.95);z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;gap:10px}
-.gbox{background:#11141d;border:1px solid #fbbf24;border-radius:20px;padding:14px;width:100%;max-width:350px;text-align:center;display:flex;flex-direction:column;gap:8px}
-.tbl{min-height:90px;background:#092117;border:1px solid #15803d;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
-.hand{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-height:135px;overflow-y:auto}
-.crd{width:40px;height:58px;background:#fff;color:#000;border-radius:6px;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #cbd5e1}
-.crd.red{color:#dc2626}
-.crd.def{margin-left:-16px;margin-top:10px;border-color:#22c55e}
-.mod video{width:100%;max-width:380px;height:55vh;object-fit:cover;border-radius:20px;background:#131720;border:2px solid #fbbf24}
-@media(max-width:768px){.side{width:100%}.main{width:100%;display:none}body.open .side{display:none}body.open .main{display:flex}.bk{display:inline-block}}
+.msg{background:#121622;border:1px solid rgba(255,255,255,.07);padding:10px 14px;border-radius:18px;border-bottom-left-radius:4px;max-width:82%;align-self:flex-start;font-size:14.5px;line-height:1.4;word-break:break-word}
+.msg.me{background:linear-gradient(135deg,#2b2210,#1f190c);border-color:rgba(251,191,36,.35);border-bottom-left-radius:18px;border-bottom-right-radius:4px;align-self:flex-end}
+.msg-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:2px}
+.msg small{font-size:11.5px;color:#fbbf24;font-weight:700}
+.msg.me small{display:none}
+.rep{border-left:2px solid #fbbf24;padding-left:8px;margin-bottom:5px;font-size:12px;color:#94a3b8;background:rgba(255,255,255,.03);border-radius:0 6px 6px 0}
+.msg img{max-width:100%;max-height:260px;border-radius:12px;margin-top:5px;display:block;cursor:zoom-in}
+.r-row{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.r-tag{font-size:11px;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);cursor:pointer}
+.tm{font-size:10px;color:#64748b;text-align:right;margin-top:3px}
+.r-bar{padding:7px 14px;background:#161b29;border-top:1px solid rgba(251,191,36,.3);font-size:12.5px;color:#e2e8f0;display:flex;justify-content:space-between;align-items:center}
+.bar{padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0d111c;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:6px;align-items:center}
+.overlay{position:fixed;inset:0;background:rgba(5,7,12,.96);z-index:99;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+.card{background:#121622;border:1px solid rgba(251,191,36,.35);border-radius:24px;padding:20px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+video{width:100%;max-width:400px;height:60vh;background:#121622;border-radius:26px;object-fit:cover;border:2px solid #fbbf24}
+.c-btns{display:flex;gap:12px}
+.c-ico{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:#161b29;color:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="side">
-    <div class="top"><span id="uTitle">СВОИ</span><div style="display:flex;gap:6px"><button class="ibtn" id="addBtn">+</button><button class="ibtn" id="cfgBtn">⚙</button></div></div>
-    <div class="sbox"><input id="qInp" placeholder="Поиск диалогов..."></div>
-    <div class="list" id="cList"></div>
+
+<div id="vList" style="display:flex;flex-direction:column;height:100%">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:8px">
+      <b style="font-size:19px" id="uName">СВОИ</b>
+      <span id="netTag" style="font-size:10px;padding:2px 7px;border-radius:8px;background:rgba(251,191,36,.15);color:#fbbf24;font-weight:800">PRO</span>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn" onclick="addChat()" title="Новый чат">+</button>
+      <button class="btn" onclick="openCfg()" title="Настройки">⚙</button>
+    </div>
   </div>
-  <div class="main">
-    <div class="top"><div style="display:flex;align-items:center"><button class="ibtn bk" id="bkBtn">←</button><span id="hName">Общий круг</span></div><div style="display:flex;gap:5px"><button class="ibtn" id="gBtn">🎮</button><button class="ibtn" id="vBtn">🔊</button><button class="ibtn gold" id="cBtn">📹</button></div></div>
-    <div class="feed" id="feed"></div>
-    <form class="bar" id="form"><input type="file" id="fInp" accept="image/*" class="hide"><button type="button" class="ibtn" id="pBtn">📎</button><input id="mInp" placeholder="Написать..." autocomplete="off"><button type="submit" class="ibtn gold">↑</button></form>
+  <div class="sbox"><input id="qInp" placeholder="🔍 Поиск диалогов..." oninput="renderList(this.value)"></div>
+  <div class="list" id="cList"></div>
+</div>
+
+<div id="vChat" class="hide" style="display:flex;flex-direction:column;height:100%">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0">
+      <button class="btn" onclick="showList()">←</button>
+      <div class="ava" id="cAva" style="width:36px;height:36px;border-radius:12px;font-size:15px">С</div>
+      <div style="min-width:0">
+        <div id="cTitle" style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Чат</div>
+        <div style="font-size:11px;color:#22c55e">● в сети</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn" onclick="openCall(false)" title="Аудиозвонок">📞</button>
+      <button class="btn gold" onclick="openCall(true)" title="Видеозвонок">📹</button>
+    </div>
+  </div>
+  <div class="feed" id="feed"></div>
+  <div id="rBar" class="r-bar hide">
+    <span id="rTxt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
+    <b style="color:#fbbf24;cursor:pointer;padding-left:10px" onclick="clearRep()">✕</b>
+  </div>
+  <form class="bar" onsubmit="sendMsg(event)">
+    <input type="file" id="fInp" accept="image/*" class="hide" onchange="sendImg(this)">
+    <button type="button" class="btn" onclick="document.getElementById('fInp').click()" title="Фото">📎</button>
+    <input id="mInp" placeholder="Сообщение..." autocomplete="off">
+    <button type="submit" class="btn gold">↑</button>
+  </form>
+</div>
+
+<!-- Окно звонка -->
+<div id="mCall" class="overlay hide" style="justify-content:space-between">
+  <div style="text-align:center">
+    <h3 id="callName">Звонок</h3>
+    <div id="callSub" style="font-size:12px;color:#22c55e;margin-top:3px">● Соединение установлено</div>
+  </div>
+  <video id="vid" autoplay playsinline muted></video>
+  <div id="audAvatar" class="ava hide" style="width:110px;height:110px;border-radius:36px;font-size:42px">С</div>
+  <div class="c-btns">
+    <button class="c-ico" id="micBtn" onclick="toggleMic()" title="Микрофон">🎤</button>
+    <button class="c-ico" id="camBtn" onclick="toggleCam()" title="Камера">📷</button>
+    <button class="c-ico" id="flipBtn" onclick="flipCam()" title="Сменить камеру">🔄</button>
+    <button class="c-ico" onclick="endCall()" style="background:#ef4444;border:none" title="Завершить">📞</button>
   </div>
 </div>
-<div class="mod hide" id="gMod"><div class="gbox"><div style="display:flex;justify-content:space-between"><b>🃏 Дурак Онлайн</b><button class="ibtn" id="gCls">✕</button></div><div style="font-size:12px;color:#94a3b8">Козырь: <b id="dTr">♠</b> · Колода: <b id="dDk">24</b></div><div id="dSt" style="font-size:12px;color:#fbbf24"></div><div class="tbl" id="dTbl"></div><div class="hand" id="dHnd"></div><div style="display:flex;gap:5px"><button class="ibtn gold" style="flex:1" id="dAct">Бито / Взять</button><button class="ibtn" id="dJn">Сесть 2-м</button><button class="ibtn" id="dNw">Новый</button></div></div></div>
-<div class="mod hide" id="vMod"><h3>Видеозвонок</h3><video id="vid" autoplay playsinline muted></video><button class="ibtn" style="background:#ef4444;border:none;padding:0 24px" id="vEnd">Завершить</button></div>
+
+<!-- Просмотр фото на весь экран -->
+<div id="mPhoto" class="overlay hide" onclick="this.classList.add('hide')">
+  <img id="fullImg" style="max-width:100%;max-height:82vh;border-radius:16px">
+  <button class="btn gold">Закрыть</button>
+</div>
+
+<!-- Настройки -->
+<div id="mCfg" class="overlay hide">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b>Настройки СВОИ PRO</b>
+      <button class="btn" onclick="document.getElementById('mCfg').classList.add('hide')">✕</button>
+    </div>
+    <label style="font-size:12px;color:#94a3b8">Ваше имя</label>
+    <input id="cfgName" class="inp" placeholder="Имя">
+    <label style="font-size:12px;color:#94a3b8">Firebase URL (для переписки между телефонами)</label>
+    <input id="cfgFb" class="inp" placeholder="https://firebaseio.com">
+    <button class="btn gold" onclick="saveCfg()">Сохранить</button>
+  </div>
+</div>
+
 <script>
-let db=JSON.parse(localStorage.getItem('svoi_clean'))||{uid:'u'+Math.random().toString(36).slice(2,6),u:'Алексей',fb:'',act:'c1',chats:[{id:'c1',n:'Общий круг',a:'С'},{id:'c2',n:'Семья',a:'♥'},{id:'c3',n:'# клуб-discord',a:'#'},{id:'c4',n:'Заметки',a:'✦'}],m:{c1:[{u:'Максим',t:'Чат, фото 📎, видео 📹 и Дурак 🎮 работают! 🔥'}]}};
-const $=id=>document.getElementById(id),save=()=>localStorage.setItem('svoi_clean',JSON.stringify(db));
-let strm=null,dk={deck:[],trump:'♠',p1:null,p2:null,h1:[],h2:[],tbl:[],atk:1,over:false};
-function drawChats(q=''){
-  $('cList').innerHTML=db.chats.filter(c=>c.n.toLowerCase().includes(q.toLowerCase())).map(c=>{
-    const a=db.m[c.id]||[],last=a.length?(a[a.length-1].img?'📷 Фото':a[a.length-1].t):'Нажмите, чтобы написать';
-    return `<div class="ci ${db.act===c.id?'act':''}" onclick="goChat('${c.id}')"><div class="ava">${c.a}</div><div style="min-width:0;flex:1"><div style="font-weight:700">${c.n}</div><div style="font-size:12.5px;color:#8892a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last}</div></div></div>`;
-  }).join('');
-}
-function drawFeed(){
-  $('feed').innerHTML=(db.m[db.act]||[]).map(x=>`<div class="msg ${x.u===db.u?'me':''}"><small>${x.u}</small>${x.t||''}${x.img?`<img src="${x.img}">`:''}</div>`).join('');
-  $('feed').scrollTop=999999;
-}
-window.goChat=id=>{db.act=id;const c=db.chats.find(x=>x.id===id);if(!c)return;$('hName').textContent=c.n;document.body.classList.add('open');save();drawChats($('qInp').value);drawFeed();pull();};
-function push(d){const m={u:db.u,ts:Date.now(),...d};(db.m[db.act]=db.m[db.act]||[]).push(m);save();drawChats($('qInp').value);drawFeed();if(db.fb)fetch(`${db.fb}/svoi_${db.act}.json`,{method:'POST',body:JSON.stringify(m)});}
-const S=['♠','♣','♥','♦'],R=['6','7','8','9','10','В','Д','К','Т'];
-const role=()=>dk.p1&&dk.p1.id===db.uid?1:(dk.p2&&dk.p2.id===db.uid?2:0);
-const beat=(a,d)=>(d.s===a.s&&d.v>a.v)||(d.s===dk.trump&&a.s!==dk.trump);
-function deal(){const f=dk.atk===1?dk.h1:dk.h2,s=dk.atk===1?dk.h2:dk.h1;while(f.length<6&&dk.deck.length)f.push(dk.deck.pop());while(s.length<6&&dk.deck.length)s.push(dk.deck.pop());}
-function winCheck(){if(!dk.deck.length&&!dk.over){if(!dk.h1.length){dk.over=true;push({t:`🏆 Дурак: Победил ${dk.p1.n}!`});}else if(!dk.h2.length){dk.over=true;push({t:`🏆 Дурак: Победил ${dk.p2.n}!`});}}}
-function saveDk(){winCheck();drawDk();if(db.fb)fetch(`${db.fb}/dk_${db.act}.json`,{method:'PUT',body:JSON.stringify(dk)});}
-function newDk(){let c=[];S.forEach(s=>R.forEach((r,v)=>c.push({s,r,v,red:s==='♥'||s==='♦'})));c.sort(()=>Math.random()-.5);dk={deck:c,trump:c[0].s,p1:{id:db.uid,n:db.u},p2:db.fb?null:{id:'bot',n:'Бот'},h1:[],h2:[],tbl:[],atk:1,over:false};deal();saveDk();push({t:`🃏 ${db.u} создал стол в «Дурака»!`});}
-$('dNw').onclick=newDk;$('dJn').onclick=()=>{if(!dk.p1)return newDk();if(dk.p1.id===db.uid)return;dk.p2={id:db.uid,n:db.u};saveDk();};
-window.pCrd=i=>{
-  const r=role();if(dk.over||!r||!dk.p2)return;const h=r===1?dk.h1:dk.h2,c=h[i];
-  if(dk.atk===r){
-    if(dk.tbl.length&&!dk.tbl.flatMap(p=>[p.a.v,p.d?p.d.v:-1]).includes(c.v))return alert('Только тот же номинал!');
-    h.splice(i,1);dk.tbl.push({a:c,d:null});saveDk();
-    if(dk.p2.id==='bot'&&!dk.over)setTimeout(()=>{const p=dk.tbl.find(x=>!x.d),bi=dk.h2.findIndex(x=>beat(p.a,x));if(bi>=0)p.d=dk.h2.splice(bi,1)[0];else{dk.tbl.forEach(x=>{dk.h2.push(x.a);if(x.d)dk.h2.push(x.d);});dk.tbl=[];deal();}saveDk();},400);
-  }else{
-    const p=dk.tbl.find(x=>!x.d);if(!p||!beat(p.a,c))return alert('Не бьёт!');
-    p.d=h.splice(i,1)[0];saveDk();
-    if(dk.p2.id==='bot'&&!dk.over)setTimeout(()=>{dk.tbl=[];dk.atk=1;deal();saveDk();},400);
-  }
+let db = JSON.parse(localStorage.getItem('svoi_adv')) || {
+  u: 'Алексей',
+  fb: '',
+  act: 'c1',
+  chats: [
+    { id: 'c1', n: 'Общий круг', a: 'С' },
+    { id: 'c2', n: 'Семья', a: '♥' },
+    { id: 'c3', n: 'Близкие', a: '⚡' },
+    { id: 'c4', n: 'Избранное', a: '✦' }
+  ],
+  m: { c1: [{ u: 'Максим', t: 'Продвинутая версия готова! Нажми на фото для зума или ↩ для ответа 🔥', tm: '14:20', r: ['🔥'] }] }
 };
-$('dActBtn').onclick=()=>{
-  const r=role();if(!r||dk.over||!dk.tbl.length)return;
-  if(dk.atk===r){if(dk.tbl.some(p=>!p.d))return alert('Не отбито!');dk.tbl=[];dk.atk=dk.atk===1?2:1;deal();saveDk();if(dk.p2.id==='bot'&&dk.atk===2&&!dk.over)setTimeout(()=>{if(dk.h2.length){dk.tbl.push({a:dk.h2.splice(0,1)[0],d:null});saveDk();}},400);}
-  else{const h=r===1?dk.h1:dk.h2;dk.tbl.forEach(p=>{h.push(p.a);if(p.d)h.push(p.d);});dk.tbl=[];deal();saveDk();if(dk.p2.id==='bot'&&dk.atk===2&&!dk.over)setTimeout(()=>{if(dk.h2.length){dk.tbl.push({a:dk.h2.splice(0,1)[0],d:null});saveDk();}},400);}
-};
-function drawDk(){
-  const r=role();$('dTr').textContent=dk.trump;$('dDk').textContent=(dk.deck||[]).length;
-  $('dSt').textContent=dk.over?'Партия окончена!':(!dk.p2?'Ждём 2-го игрока...':(dk.atk===r?'⚔️ Ваш ход':'🛡️ Защита'));
+let rep = null;
+const save = () => localStorage.setItem('svoi_adv', JSON.stringify(db));
+
+function renderList(q = '') {
+  document.getElementById('uName').textContent = db.u;
+  document.getElementById('netTag').textContent = db.fb ? 'ONLINE' : 'PRO';
+  document.getElementById('cList').innerHTML = db.chats
+    .filter(c => c.n.toLowerCase().includes(q.toLowerCase()))
+    .map(c => {
+      const arr = db.m[c.id] || [];
+      const item = arr.length ? arr.slice(-1).pop() : null;
+      const last = item ? (item.img ? '📷 Фотография' : item.t) : 'Нажмите, чтобы написать';
+      return `<div class="item" onclick="openChat('${c.id}')">
+        <div class="ava">${c.a || 'С'}</div>
+        <div style="min-width:0;flex:1">
+          <div style="font-weight:700;font-size:15px;margin-bottom:2px">${c.n}</div>
+          <div style="font-size:12.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last}</div>
+        </div>
+      </div>`;
+    }).join('');
+}
+
+function openChat(id) {
+  db.act = id;
+  const c = db.chats.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('cTitle').textContent = c.n;
+  document.getElementById('cAva').textContent = c.a || 'С';
