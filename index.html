@@ -105,6 +105,7 @@ input,button{font-size:15px;border:none;outline:none;font-family:inherit}
 </div>
 
 <script>
+<script>
 const DEFAULT_CHATS = [
   { id: 'c1', name: 'Общий круг', ava: 'С', on: 1 },
   { id: 'c2', name: 'Семья', ava: '♥', on: 1 },
@@ -113,13 +114,8 @@ const DEFAULT_CHATS = [
 ];
 
 let db = JSON.parse(localStorage.getItem('svoi_direct')) || {
-  u: 'Алексей',
-  fb: '',
-  act: 'c1',
-  chats: DEFAULT_CHATS,
-  m: {
-    c1: [{ u: 'Максим', t: 'Добро пожаловать в СВОИ! Теперь вход мгновенный 🔥', tm: '09:50', r: ['🔥'] }]
-  }
+  u: 'Алексей', fb: '', act: 'c1', chats: DEFAULT_CHATS,
+  m: { c1: [{ u: 'Максим', t: 'Добро пожаловать в СВОИ! 🔥', tm: '10:40', r: ['🔥'] }] }
 };
 let replyTo = null;
 const $ = id => document.getElementById(id);
@@ -164,10 +160,7 @@ window.openChat = id => {
   $('headName').textContent = c.name;
   $('headAva').textContent = c.ava;
   document.body.classList.add('open');
-  save();
-  renderChats($('searchInp').value);
-  renderFeed();
-  pull();
+  save(); renderChats($('searchInp').value); renderFeed(); pull();
 };
 
 window.setReply = idx => {
@@ -182,3 +175,65 @@ window.setReply = idx => {
 
 window.toggleReact = (idx, emo) => {
   const m = (db.m[db.act] || [])[idx];
+  if (!m) return;
+  m.r = m.r || [];
+  const i = m.r.indexOf(emo);
+  i >= 0 ? m.r.splice(i, 1) : m.r.push(emo);
+  save(); renderFeed();
+};
+
+window.setProfile = () => {
+  const name = prompt('Ваше имя в чате:', db.u);
+  if (name && name.trim()) db.u = name.trim();
+  const fb = prompt('Ссылка Firebase URL (оставьте пустым, если не нужно):', db.fb);
+  if (fb !== null) db.fb = fb.trim().replace(/\/+$/, '');
+  save();
+  $('meTitle').textContent = db.u;
+  $('syncTag').textContent = db.fb ? 'ONLINE' : 'OLED PRO';
+  renderFeed();
+};
+
+async function pull() {
+  if (!db.fb) return;
+  try {
+    const r = await fetch(`${db.fb}/wa_${db.act}.json`);
+    const d = await r.json();
+    if (d) { db.m[db.act] = Object.values(d).sort((a, b) => a.ts - b.ts); save(); renderChats($('searchInp').value); renderFeed(); }
+  } catch (e) {}
+}
+
+$('newChatBtn').onclick = () => {
+  const name = prompt('Название нового чата:');
+  if (!name || !name.trim()) return;
+  const id = 'c_' + Date.now();
+  db.chats.unshift({ id, name: name.trim(), ava: name.trim().toUpperCase(), on: 1 });
+  save(); openChat(id);
+};
+
+$('cfgBtn').onclick = setProfile;
+$('cancelReply').onclick = () => { replyTo = null; $('replyBar').classList.add('hide'); $('form').classList.remove('with-reply'); };
+$('searchInp').oninput = e => renderChats(e.target.value);
+$('backBtn').onclick = () => document.body.classList.remove('open');
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const t = $('msgInp').value.trim();
+  if (!t) return;
+  $('msgInp').value = '';
+  const d = new Date();
+  const tm = d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+  const msg = { u: db.u, t, tm, rep: replyTo, r: [], ts: Date.now() };
+  $('cancelReply').click();
+  (db.m[db.act] = db.m[db.act] || []).push(msg);
+  save(); renderChats($('searchInp').value); renderFeed();
+  if (db.fb) fetch(`${db.fb}/wa_${db.act}.json`, { method: 'POST', body: JSON.stringify(msg) });
+};
+
+$('meTitle').textContent = db.u;
+$('syncTag').textContent = db.fb ? 'ONLINE' : 'OLED PRO';
+renderChats();
+renderFeed();
+setInterval(pull, 2500);
+</script>
+</body>
+</html>
